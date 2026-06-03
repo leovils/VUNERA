@@ -279,31 +279,25 @@ footer{border-top:1px solid var(--line);background:var(--panel);padding:22px 24p
         <label class="lang-pt">Objetivo específico que seu projeto atende</label><label class="lang-en">Specific objective addressed</label>
         <select id="aOE" oninput="syncAlign()">
           <option value="">—</option>
-          <option class="lang-pt">OE1 · Mecanismos</option><option class="lang-en">SO1 · Mechanisms</option>
-          <option class="lang-pt">OE2 · Manifestações</option><option class="lang-en">SO2 · Manifestations</option>
-          <option class="lang-pt">OE3 · Moderadores</option><option class="lang-en">SO3 · Moderators</option>
-          <option class="lang-pt">OE4 · Intervenções</option><option class="lang-en">SO4 · Interventions</option>
-          <option class="lang-pt">OE5 · Integração</option><option class="lang-en">SO5 · Integration</option>
         </select>
       </div>
       <div class="field">
         <label class="lang-pt">Fase</label><label class="lang-en">Phase</label>
         <select id="aPhase" oninput="syncAlign()">
-          <option value="">—</option><option class="lang-pt">Fase 1 (2026)</option><option class="lang-en">Phase 1 (2026)</option><option class="lang-pt">Fase 2 (2027)</option><option class="lang-en">Phase 2 (2027)</option><option class="lang-pt">Fase 3 (2028–29)</option><option class="lang-en">Phase 3 (2028–29)</option><option class="lang-pt">Fase 4 (2030)</option><option class="lang-en">Phase 4 (2030)</option>
+          <option value="">—</option>
         </select>
       </div>
       <div class="field">
         <label class="lang-pt">Método principal</label><label class="lang-en">Main method</label>
         <select id="aMethod" oninput="syncAlign()">
-          <option value="">—</option><option class="lang-pt">Entrevistas + análise temática</option><option class="lang-en">Interviews + thematic analysis</option>
-          <option>Survey + PLS-SEM</option><option>fsQCA</option><option class="lang-pt">Experimento controlado</option><option class="lang-en">Controlled experiment</option><option class="lang-pt">Métodos mistos</option><option class="lang-en">Mixed methods</option>
+          <option value="">—</option>
         </select>
       </div>
       <div class="field"><label class="lang-pt">Hipótese / pergunta que testa</label><label class="lang-en">Hypothesis / question tested</label><textarea id="aHyp" oninput="syncAlign()"></textarea></div>
       <div class="field">
         <label class="lang-pt">Produto-alvo</label><label class="lang-en">Target output</label>
         <select id="aProd" oninput="syncAlign()">
-          <option value="">—</option><option class="lang-pt">Artigo Tier 1 (ABS 4, JCR Q1)</option><option class="lang-en">Tier 1 article (ABS 4, JCR Q1)</option><option class="lang-pt">Artigo Tier 2</option><option class="lang-en">Tier 2 article</option><option class="lang-pt">Capítulo de livro</option><option class="lang-en">Book chapter</option><option class="lang-pt">Dissertação</option><option class="lang-en">Master's thesis</option><option class="lang-pt">Tese</option><option class="lang-en">Doctoral thesis</option>
+          <option value="">—</option>
         </select>
       </div>
       <div style="display:flex;gap:8px">
@@ -411,12 +405,29 @@ const TIMELINE = [
 let LINES = [...SEED_LINES];
 let curFilter = "all";
 
+/* ---------- SELECTS BILÍNGUES (montados por idioma para nunca misturar) ---------- */
+const SELECT_OPTS = {
+  aOE: [["OE1 · Mecanismos","SO1 · Mechanisms"],["OE2 · Manifestações","SO2 · Manifestations"],["OE3 · Moderadores","SO3 · Moderators"],["OE4 · Intervenções","SO4 · Interventions"],["OE5 · Integração","SO5 · Integration"]],
+  aPhase: [["Fase 1 (2026)","Phase 1 (2026)"],["Fase 2 (2027)","Phase 2 (2027)"],["Fase 3 (2028–29)","Phase 3 (2028–29)"],["Fase 4 (2030)","Phase 4 (2030)"]],
+  aMethod: [["Entrevistas + análise temática","Interviews + thematic analysis"],["Survey + PLS-SEM","Survey + PLS-SEM"],["fsQCA","fsQCA"],["Experimento controlado","Controlled experiment"],["Métodos mistos","Mixed methods"]],
+  aProd: [["Artigo Tier 1 (ABS 4, JCR Q1)","Tier 1 article (ABS 4, JCR Q1)"],["Artigo Tier 2","Tier 2 article"],["Capítulo de livro","Book chapter"],["Dissertação","Master's thesis"],["Tese","Doctoral thesis"]]
+};
+function renderSelects(){
+  const en=document.body.classList.contains('en');
+  Object.keys(SELECT_OPTS).forEach(id=>{
+    const sel=document.getElementById(id); if(!sel) return;
+    const idx=sel.selectedIndex>0?sel.selectedIndex:0;   /* 0 = placeholder "—" */
+    sel.innerHTML='<option value="">—</option>'+SELECT_OPTS[id].map(p=>`<option>${en?p[1]:p[0]}</option>`).join('');
+    if(idx<sel.options.length) sel.selectedIndex=idx;
+  });
+}
+
 /* ---------- LANG ---------- */
 function setLang(l){
   document.body.classList.toggle('en', l==='en');
   document.getElementById('ptBtn').classList.toggle('on', l==='pt');
   document.getElementById('enBtn').classList.toggle('on', l==='en');
-  renderLines(); renderProducts(); renderTimeline(); syncAlign();
+  renderSelects(); renderLines(); renderProducts(); renderTimeline(); syncAlign();
 }
 
 /* ---------- NAV ---------- */
@@ -551,7 +562,7 @@ function restoreAlign(){
 }
 
 /* ---------- INIT ---------- */
-renderLines(); renderProducts(); renderTimeline(); restoreAlign(); syncAlign();
+renderSelects(); renderLines(); renderProducts(); renderTimeline(); restoreAlign(); syncAlign();
 </script>
 </body>
 </html>

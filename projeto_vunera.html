@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VUNERA · Projeto de Pesquisa</title>
+<meta name="description" content="VUNERA — Vulnerabilidade Algorítmica no Consumo. Programa integrado de pesquisa sobre persuasão, proteção e políticas na era da IA (2026–2030).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Libre+Franklin:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f6f2e9; --paper-2:#efe9db; --ink:#1c2433; --ink-soft:#46505f;
+    --navy:#13294b; --navy-deep:#0c1c34; --accent:#9a6b2f; --accent-bright:#c1873d;
+    --line:rgba(28,36,51,.14);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Libre Franklin",system-ui,sans-serif;
+    background:
+      radial-gradient(1200px 600px at 85% -10%, rgba(19,41,75,.05), transparent 60%),
+      var(--paper);
+    color:var(--ink); line-height:1.7; font-size:16px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .lang-en{display:none}
+  body.en .lang-pt{display:none}
+  body.en .lang-en{display:block}
+  body.en span.lang-en{display:inline}
+
+  /* ---- top bar ---- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(246,242,233,.92);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .bar{max-width:880px;margin:0 auto;padding:12px clamp(1.2rem,4vw,2rem);display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+  .brand{font-family:"Fraunces",serif;font-weight:600;color:var(--navy-deep);font-size:1.05rem;letter-spacing:.3px}
+  .brand .home{color:var(--accent);text-decoration:none;border-bottom:1px solid transparent}
+  .brand .home:hover{border-color:var(--accent)}
+  .controls{display:flex;gap:6px}
+  .btn{border:1px solid var(--line);background:#fff;color:var(--ink);padding:5px 12px;border-radius:6px;cursor:pointer;font-size:.8rem;font-family:inherit;transition:.15s}
+  .btn:hover{border-color:var(--accent);color:var(--accent)}
+  .btn.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+
+  /* ---- nav ---- */
+  nav.toc{max-width:880px;margin:0 auto;padding:.6rem clamp(1.2rem,4vw,2rem) 0;display:flex;flex-wrap:wrap;gap:.3rem .9rem;font-size:.82rem}
+  nav.toc a{color:var(--ink-soft);text-decoration:none;border-bottom:1px solid transparent;padding:2px 0}
+  nav.toc a:hover{color:var(--accent);border-color:var(--accent)}
+
+  /* ---- doc ---- */
+  main{max-width:880px;margin:0 auto;padding:clamp(1.5rem,4vw,2.5rem) clamp(1.2rem,4vw,2rem) 4rem}
+  .titleblock{margin:1rem 0 2.2rem;padding-bottom:1.6rem;border-bottom:2px solid var(--accent)}
+  .eyebrow{font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);font-weight:600}
+  h1{font-family:"Fraunces",serif;font-weight:600;font-size:clamp(1.7rem,4.5vw,2.5rem);line-height:1.15;color:var(--navy-deep);margin:.6rem 0}
+  .meta{margin-top:1rem;font-size:.88rem;color:var(--ink-soft);display:flex;flex-wrap:wrap;gap:.3rem 1.1rem}
+  .meta b{color:var(--navy);font-weight:600}
+
+  section{margin:2.4rem 0;scroll-margin-top:120px}
+  h2{font-family:"Fraunces",serif;font-weight:600;font-size:1.5rem;color:var(--navy-deep);margin-bottom:.9rem;padding-top:.4rem}
+  h2 .num{color:var(--accent);font-size:1rem;vertical-align:.2em;margin-right:.5rem}
+  p{margin:0 0 1rem;max-width:68ch}
+  .keywords{font-size:.92rem;color:var(--ink-soft);background:rgba(255,255,255,.5);border-left:3px solid var(--accent);padding:.8rem 1.1rem;border-radius:0 8px 8px 0;max-width:68ch}
+  .budget{display:flex;flex-wrap:wrap;gap:.6rem 2rem;background:var(--navy);color:#fff;padding:1.1rem 1.4rem;border-radius:10px;font-size:.92rem}
+  .budget b{color:var(--accent-bright)}
+
+  .refs{font-size:.9rem}
+  .refs p{padding-left:2.2em;text-indent:-2.2em;margin-bottom:.7rem;color:var(--ink-soft);max-width:74ch}
+
+  footer{border-top:1px solid var(--line);background:rgba(255,255,255,.3);margin-top:2rem}
+  .foot{max-width:880px;margin:0 auto;padding:1.4rem clamp(1.2rem,4vw,2rem);font-size:.82rem;color:var(--ink-soft);display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem}
+  .foot a{color:var(--navy);text-decoration:none;border-bottom:1px solid var(--line)}
+
+  @media print{
+    header,nav.toc,.controls,footer{display:none}
+    body{background:#fff;font-size:11pt}
+    main{max-width:none}
+    .budget{background:#eee;color:#000}
+    .budget b{color:#000}
+    section{page-break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div class="brand"><a class="home" href="index.html">VUNERA</a> · <span class="lang-pt">Projeto de Pesquisa</span><span class="lang-en">Research Project</span></div>
+    <div class="controls">
+      <button class="btn on" id="ptBtn" onclick="setLang('pt')">PT</button>
+      <button class="btn" id="enBtn" onclick="setLang('en')">EN</button>
+      <button class="btn" onclick="window.print()"><span class="lang-pt">Imprimir</span><span class="lang-en">Print</span></button>
+    </div>
+  </div>
+  <nav class="toc">
+    <a href="#resumo"><span class="lang-pt">Resumo</span><span class="lang-en">Abstract</span></a>
+    <a href="#intro"><span class="lang-pt">Introdução</span><span class="lang-en">Introduction</span></a>
+    <a href="#referencial"><span class="lang-pt">Referencial</span><span class="lang-en">Theory</span></a>
+    <a href="#hipoteses"><span class="lang-pt">Hipóteses</span><span class="lang-en">Hypotheses</span></a>
+    <a href="#metodo"><span class="lang-pt">Metodologia</span><span class="lang-en">Method</span></a>
+    <a href="#resultados"><span class="lang-pt">Resultados</span><span class="lang-en">Results</span></a>
+    <a href="#contribuicoes"><span class="lang-pt">Contribuições</span><span class="lang-en">Contributions</span></a>
+    <a href="#final"><span class="lang-pt">Considerações</span><span class="lang-en">Closing</span></a>
+    <a href="#refs"><span class="lang-pt">Referências</span><span class="lang-en">References</span></a>
+  </nav>
+</header>
+
+<main>
+  <div class="titleblock">
+    <div class="eyebrow">Programa de Pesquisa · 2026–2030</div>
+    <h1>
+      <span class="lang-pt">VUNERA — Vulnerabilidade Algorítmica no Consumo: um programa integrado de pesquisa sobre persuasão, proteção e políticas na era da inteligência artificial</span>
+      <span class="lang-en">VUNERA — Algorithmic Vulnerability in Consumption: an integrated research program on persuasion, protection and policy in the age of artificial intelligence</span>
+    </h1>
+    <div class="meta">
+      <span><b>Prof. Leonardo Vils</b></span>
+      <span class="lang-pt">PPGA · UNINOVE</span><span class="lang-en">PPGA · UNINOVE</span>
+      <span class="lang-pt">Duração: 48 meses (jan/2026 – dez/2030)</span><span class="lang-en">Duration: 48 months (Jan/2026 – Dec/2030)</span>
+    </div>
+  </div>
+
+  <!-- RESUMO -->
+  <section id="resumo">
+    <h2><span class="num">01</span><span class="lang-pt">Resumo</span><span class="lang-en">Abstract</span></h2>
+    <div class="lang-pt">
+      <p>Este projeto investiga como sistemas de inteligência artificial em plataformas digitais criam, amplificam e potencialmente mitigam a vulnerabilidade do consumidor. Ao longo de quatro anos, o programa integra abordagens qualitativas, quantitativas e de métodos mistos para identificar mecanismos pelos quais algoritmos constroem vulnerabilidade arquitetural, mapear manifestações dessa vulnerabilidade em diferentes contextos de consumo, desenvolver e testar intervenções de proteção, e propor frameworks para políticas públicas e design ético de sistemas algorítmicos.</p>
+      <p>O projeto está organizado em quatro fases sequenciais e integradas, com a expectativa de gerar entre doze e quinze artigos científicos em periódicos internacionais de alto impacto, um livro acadêmico, formar entre seis e oito mestres e doutores, e produzir recomendações concretas para reguladores, empresas e consumidores. Este será o primeiro programa de pesquisa sistemático no Brasil, e um dos primeiros globalmente, a integrar psicologia cognitiva, marketing crítico, estudos de algoritmos e políticas de proteção ao consumidor em um framework coerente sobre vulnerabilidade algorítmica.</p>
+      <p class="keywords"><b>Palavras-chave:</b> vulnerabilidade algorítmica, proteção do consumidor, inteligência artificial, persuasão digital, dark patterns, vieses algorítmicos, políticas públicas, design ético.</p>
+    </div>
+    <div class="lang-en">
+      <p>This project investigates how artificial intelligence systems on digital platforms create, amplify and potentially mitigate consumer vulnerability. Over four years, the program integrates qualitative, quantitative and mixed-methods approaches to identify the mechanisms through which algorithms build architectural vulnerability, to map manifestations of this vulnerability across different consumption contexts, to develop and test protective interventions, and to propose frameworks for public policy and the ethical design of algorithmic systems.</p>
+      <p>The project is organized into four sequential, integrated phases, with the expectation of producing between twelve and fifteen scientific articles in high-impact international journals, an academic book, the training of six to eight master's and doctoral graduates, and concrete recommendations for regulators, firms and consumers. This will be the first systematic research program in Brazil, and one of the first worldwide, to integrate cognitive psychology, critical marketing, algorithm studies and consumer-protection policy into a coherent framework on algorithmic vulnerability.</p>
+      <p class="keywords"><b>Keywords:</b> algorithmic vulnerability, consumer protection, artificial intelligence, digital persuasion, dark patterns, algorithmic bias, public policy, ethical design.</p>
+    </div>
+  </section>
+
+  <!-- INTRODUÇÃO -->
+  <section id="intro">
+    <h2><span class="num">02</span><span class="lang-pt">Introdução</span><span class="lang-en">Introduction</span></h2>
+    <div class="lang-pt">
+      <p>A digitalização acelerada do consumo, intensificada pela pandemia de COVID-19, criou um cenário onde algoritmos de inteligência artificial mediam uma proporção crescente das interações de consumo. Segundo projeções da indústria, até 2027 mais de oitenta por cento das interações de consumo envolverão algum tipo de mediação algorítmica. Esses sistemas não são neutros: desenvolvem características emergentes que criam vulnerabilidade de formas arquiteturais, isto é, incorporadas no próprio design das plataformas.</p>
+      <p>A digitalização do consumo trouxe benefícios inegáveis em termos de conveniência, personalização e acesso. No entanto, também revelou como algoritmos podem criar condições de vulnerabilidade que transcendem as categorias tradicionais baseadas em características demográficas ou situacionais. Quando plataformas digitais utilizam algoritmos para personalizar interfaces, sequenciar informações e estruturar escolhas, elas estão arquitetando ambientes de decisão que podem sistematicamente inclinar consumidores em direções que não necessariamente servem seus melhores interesses.</p>
+      <p>Apesar da urgência e relevância do tema, três lacunas críticas persistem na literatura. Primeiro, existe uma lacuna teórica: conceitos tradicionais de vulnerabilidade do consumidor não capturam adequadamente a natureza arquitetural da vulnerabilidade criada por algoritmos. A vulnerabilidade demográfica focava em grupos específicos como crianças ou idosos, enquanto a vulnerabilidade situacional enfatizava contextos temporários como luto ou desemprego. Nenhuma dessas categorias capta adequadamente como o design algorítmico pode criar vulnerabilidade universal e contextual.</p>
+      <p>Segundo, há uma lacuna empírica: as evidências sobre mecanismos específicos pelos quais algoritmos criam vulnerabilidade são fragmentadas e frequentemente ateóricas. Estudos isolados documentam práticas problemáticas, mas falta um programa sistemático que identifique, teste e integre diferentes mecanismos em um modelo coerente. Terceiro, existe uma lacuna aplicada: há escassez de frameworks práticos para proteção e design ético que equilibrem inovação tecnológica e proteção ao consumidor de forma empiricamente fundamentada.</p>
+      <p>O Brasil apresenta um contexto particularmente relevante para este estudo. Como mercado emergente em IA, o país experimenta rápida adoção de plataformas digitais com regulação ainda em desenvolvimento. A Lei Geral de Proteção de Dados, implementada em 2020, ainda está em fase de consolidação prática. A ampla variação em literacy digital na população brasileira cria vulnerabilidades diferenciais que precisam ser compreendidas. Além disso, a diversidade de contextos sociais, econômicos e culturais do país oferece um rico laboratório natural para estudar como a vulnerabilidade algorítmica se manifesta em diferentes configurações.</p>
+    </div>
+    <div class="lang-en">
+      <p>The accelerated digitalization of consumption, intensified by the COVID-19 pandemic, has created a scenario in which artificial intelligence algorithms mediate a growing share of consumption interactions. According to industry projections, by 2027 more than eighty percent of consumption interactions will involve some form of algorithmic mediation. These systems are not neutral: they develop emergent characteristics that create vulnerability in architectural ways — that is, embedded in the very design of the platforms.</p>
+      <p>The digitalization of consumption has brought undeniable benefits in convenience, personalization and access. Yet it has also revealed how algorithms can create conditions of vulnerability that transcend traditional categories based on demographic or situational characteristics. When digital platforms use algorithms to personalize interfaces, sequence information and structure choices, they are architecting decision environments that can systematically tilt consumers in directions that do not necessarily serve their best interests.</p>
+      <p>Despite the urgency and relevance of the topic, three critical gaps persist in the literature. First, there is a theoretical gap: traditional concepts of consumer vulnerability do not adequately capture the architectural nature of the vulnerability created by algorithms. Demographic vulnerability focused on specific groups such as children or the elderly, while situational vulnerability emphasized temporary contexts such as bereavement or unemployment. Neither category adequately captures how algorithmic design can create universal and contextual vulnerability.</p>
+      <p>Second, there is an empirical gap: evidence on the specific mechanisms through which algorithms create vulnerability is fragmented and often atheoretical. Isolated studies document problematic practices, but a systematic program that identifies, tests and integrates different mechanisms into a coherent model is lacking. Third, there is an applied gap: there is a scarcity of practical frameworks for protection and ethical design that balance technological innovation and consumer protection on an empirically grounded basis.</p>
+      <p>Brazil offers a particularly relevant context for this study. As an emerging market in AI, the country is experiencing rapid adoption of digital platforms with regulation still under development. The General Data Protection Law, enacted in 2020, is still in a phase of practical consolidation. The wide variation in digital literacy across the Brazilian population creates differential vulnerabilities that need to be understood. Moreover, the country's diversity of social, economic and cultural contexts offers a rich natural laboratory for studying how algorithmic vulnerability manifests across different configurations.</p>
+    </div>
+  </section>
+
+  <!-- REFERENCIAL -->
+  <section id="referencial">
+    <h2><span class="num">03</span><span class="lang-pt">Referencial Teórico</span><span class="lang-en">Theoretical Framework</span></h2>
+    <div class="lang-pt">
+      <p>O projeto ancora-se em três pilares teóricos principais que, integrados, formam a base conceitual para investigar a vulnerabilidade algorítmica. O primeiro pilar são as teorias de vulnerabilidade do consumidor. Baker et al. (2005) conceitualizaram vulnerabilidade como um estado de impotência que afeta a capacidade do consumidor de fazer escolhas informadas no mercado. Tradicionalmente, a literatura distinguiu entre vulnerabilidade demográfica, baseada em características de grupos específicos, e vulnerabilidade situacional, decorrente de eventos temporários na vida do consumidor.</p>
+      <p>No entanto, a vulnerabilidade criada por algoritmos possui natureza distinta: ela é arquitetural, isto é, estruturalmente incorporada no design de sistemas digitais. Diferentemente das formas tradicionais, a vulnerabilidade arquitetural não depende primariamente de características individuais dos consumidores, mas sim de como o ambiente digital é construído para influenciar decisões. Todos os consumidores, independentemente de suas características demográficas ou situação de vida, tornam-se potencialmente vulneráveis quando algoritmos exploram sistematicamente vieses cognitivos e assimetrias informacionais.</p>
+      <p>O segundo pilar teórico é o Persuasion Knowledge Model (PKM), desenvolvido por Friestad e Wright (1994). Este modelo propõe que consumidores desenvolvem conhecimento sobre táticas persuasivas ao longo do tempo e utilizam esse conhecimento para avaliar e potencialmente resistir a tentativas de influência. O PKM sugere que, quando consumidores reconhecem que estão sendo alvo de persuasão, ativam conhecimento sobre táticas e intenções que pode moderar a eficácia dessas tentativas.</p>
+      <p>Em contextos algorítmicos, porém, o PKM enfrenta desafios inéditos. A opacidade dos sistemas dificulta a identificação de táticas persuasivas, uma vez que os mecanismos de recomendação e personalização operam em "caixas-pretas" inacessíveis aos consumidores. A velocidade e a escala das interações excedem a capacidade de processamento humano consciente. Além disso, a personalização extrema torna as táticas invisíveis no nível coletivo, pois cada indivíduo vê apenas sua versão customizada da interface, impossibilitando comparações e aprendizado social sobre táticas persuasivas.</p>
+      <p>O terceiro pilar são os estudos críticos de algoritmos. Esta literatura tem documentado como algoritmos não são neutros, mas incorporam e amplificam vieses de seus criadores, dados de treinamento e estruturas de incentivo. O conceito de "dark patterns", cunhado na literatura de human-computer interaction, refere-se a interfaces deliberadamente manipulativas que exploram vieses cognitivos para induzir decisões que beneficiam a plataforma em detrimento do usuário.</p>
+      <p>Integrando essas três perspectivas, o projeto propõe um modelo multinível de vulnerabilidade algorítmica. No nível individual, características cognitivas e vulnerabilidades situacionais interagem com sistemas algorítmicos. No nível interacional, interfaces, dark patterns e persuasão personalizada constituem os mecanismos diretos de influência. No nível sistêmico, a arquitetura de plataformas, modelos de negócio baseados em atenção e dados, e estruturas de incentivo criam as condições para vulnerabilidade. Finalmente, no nível regulatório, políticas, normas e mecanismos de enforcement determinam os limites aceitáveis de práticas algorítmicas.</p>
+    </div>
+    <div class="lang-en">
+      <p>The project rests on three main theoretical pillars that, integrated, form the conceptual basis for investigating algorithmic vulnerability. The first pillar is consumer-vulnerability theory. Baker et al. (2005) conceptualized vulnerability as a state of powerlessness affecting the consumer's capacity to make informed marketplace choices. Traditionally, the literature distinguished between demographic vulnerability, based on the characteristics of specific groups, and situational vulnerability, arising from temporary events in the consumer's life.</p>
+      <p>However, the vulnerability created by algorithms is of a distinct nature: it is architectural — that is, structurally embedded in the design of digital systems. Unlike traditional forms, architectural vulnerability does not depend primarily on consumers' individual characteristics, but rather on how the digital environment is built to influence decisions. All consumers, regardless of their demographic characteristics or life situation, become potentially vulnerable when algorithms systematically exploit cognitive biases and informational asymmetries.</p>
+      <p>The second theoretical pillar is the Persuasion Knowledge Model (PKM), developed by Friestad and Wright (1994). This model proposes that consumers develop knowledge about persuasive tactics over time and use that knowledge to evaluate and potentially resist influence attempts. The PKM suggests that when consumers recognize that they are being targeted by persuasion, they activate knowledge about tactics and intentions that can moderate the effectiveness of those attempts.</p>
+      <p>In algorithmic contexts, however, the PKM faces unprecedented challenges. The opacity of the systems makes it difficult to identify persuasive tactics, since recommendation and personalization mechanisms operate in "black boxes" inaccessible to consumers. The speed and scale of interactions exceed conscious human processing capacity. Moreover, extreme personalization renders tactics invisible at the collective level, because each individual sees only their customized version of the interface, making comparison and social learning about persuasive tactics impossible.</p>
+      <p>The third pillar is critical algorithm studies. This literature has documented how algorithms are not neutral but rather embed and amplify the biases of their creators, training data and incentive structures. The concept of "dark patterns", coined in the human-computer interaction literature, refers to deliberately manipulative interfaces that exploit cognitive biases to induce decisions that benefit the platform at the user's expense.</p>
+      <p>Integrating these three perspectives, the project proposes a multilevel model of algorithmic vulnerability. At the individual level, cognitive characteristics and situational vulnerabilities interact with algorithmic systems. At the interactional level, interfaces, dark patterns and personalized persuasion constitute the direct mechanisms of influence. At the systemic level, platform architecture, attention- and data-based business models, and incentive structures create the conditions for vulnerability. Finally, at the regulatory level, policies, norms and enforcement mechanisms determine the acceptable limits of algorithmic practices.</p>
+    </div>
+  </section>
+
+  <!-- HIPÓTESES -->
+  <section id="hipoteses">
+    <h2><span class="num">04</span><span class="lang-pt">Desenvolvimento de Hipóteses</span><span class="lang-en">Hypothesis Development</span></h2>
+    <div class="lang-pt">
+      <p>O programa de pesquisa organiza-se em torno de cinco conjuntos de hipóteses que progressivamente constroem um modelo integrado de vulnerabilidade algorítmica. O primeiro conjunto foca nos mecanismos pelos quais algoritmos criam vulnerabilidade. Propomos que algoritmos criam vulnerabilidade através de pelo menos quatro mecanismos distintos: redução de autonomia decisória via manipulação da arquitetura de escolhas, exploração de vieses cognitivos em escala personalizada, criação de dependência através de design viciante, e manutenção de assimetria informacional estrutural.</p>
+      <p>Cada um desses mecanismos opera de forma específica. A manipulação da arquitetura de escolhas refere-se a como algoritmos sequenciam, apresentam e enquadram opções de forma a induzir decisões previsíveis. A exploração de vieses cognitivos em escala personalizada utiliza perfis detalhados dos consumidores para identificar vulnerabilidades cognitivas específicas e adaptar táticas persuasivas individualmente. O design viciante emprega princípios de psicologia comportamental, particularmente reforço variável, para criar padrões compulsivos de uso. A assimetria informacional estrutural mantém consumidores sistematicamente desinformados sobre como funcionam os sistemas que os influenciam.</p>
+      <p>O segundo conjunto de hipóteses examina manifestações diferenciadas de vulnerabilidade algorítmica. Esperamos que a vulnerabilidade se manifeste de forma distinta em diferentes contextos de consumo, particularmente contrastando contextos hedônicos versus utilitários. Em contextos hedônicos, onde emoções e gratificação imediata são centrais, algoritmos podem explorar impulsividade e busca por novidades. Em contextos utilitários, onde decisões racionais e comparação são esperadas, algoritmos podem explorar sobrecarga cognitiva e atalhos heurísticos.</p>
+      <p>Adicionalmente, propomos que a vulnerabilidade varia significativamente com níveis de literacy digital. Consumidores com baixa literacy digital podem ser mais vulneráveis a táticas básicas, enquanto consumidores com alta literacy podem ser vulneráveis a táticas mais sofisticadas que contornam sua consciência crítica. Finalmente, esperamos que diferentes grupos sociodemográficos experienciem vulnerabilidade de formas distintas, não por características essenciais, mas por diferenças em padrões de uso, recursos disponíveis e exposição a práticas específicas.</p>
+      <p>O terceiro conjunto de hipóteses explora moderadores dos efeitos de vulnerabilidade algorítmica. Propomos que literacy digital reduz, mas não elimina, vulnerabilidade. Mesmo consumidores altamente letrados digitalmente permanecem vulneráveis a táticas sofisticadas de personalização e a dark patterns bem camuflados. O conhecimento de persuasão, conforme o PKM, deve moderar impactos, mas sua eficácia será limitada pela opacidade dos sistemas. Contextos situacionais, como escassez de tempo ou stress cognitivo, devem amplificar vulnerabilidade ao reduzir recursos cognitivos disponíveis para avaliação crítica.</p>
+      <p>O quarto conjunto de hipóteses trata de intervenções. Propomos que intervenções eficazes podem ser desenvolvidas em três níveis. No nível individual, educação sobre táticas algorítmicas e ferramentas de detecção podem empoderar consumidores. No nível de interface, redesign orientado por princípios éticos e "nudges" protetivos podem reduzir exploração. No nível sistêmico, regulação apropriada e incentivos para design ético podem criar estruturas que favoreçam proteção.</p>
+      <p>O quinto conjunto de hipóteses sustenta que soluções eficazes e sustentáveis requerem abordagem multinível, combinando ações de reguladores, empresas, consumidores e sociedade civil. Intervenções isoladas em apenas um nível tendem a ser contornadas ou mostram eficácia limitada. Somente através de coordenação entre stakeholders é possível criar um ecossistema digital que equilibre inovação e proteção de forma sustentável.</p>
+    </div>
+    <div class="lang-en">
+      <p>The research program is organized around five sets of hypotheses that progressively build an integrated model of algorithmic vulnerability. The first set focuses on the mechanisms through which algorithms create vulnerability. We propose that algorithms create vulnerability through at least four distinct mechanisms: reduction of decision autonomy via manipulation of choice architecture, exploitation of cognitive biases at a personalized scale, creation of dependence through addictive design, and maintenance of structural informational asymmetry.</p>
+      <p>Each of these mechanisms operates in a specific way. Manipulation of choice architecture refers to how algorithms sequence, present and frame options so as to induce predictable decisions. Exploitation of cognitive biases at a personalized scale uses detailed consumer profiles to identify specific cognitive vulnerabilities and to tailor persuasive tactics individually. Addictive design employs principles of behavioral psychology — particularly variable reinforcement — to create compulsive usage patterns. Structural informational asymmetry keeps consumers systematically uninformed about how the systems that influence them actually work.</p>
+      <p>The second set of hypotheses examines differentiated manifestations of algorithmic vulnerability. We expect vulnerability to manifest distinctly across different consumption contexts, particularly contrasting hedonic versus utilitarian settings. In hedonic contexts, where emotions and immediate gratification are central, algorithms may exploit impulsiveness and novelty-seeking. In utilitarian contexts, where rational decisions and comparison are expected, algorithms may exploit cognitive overload and heuristic shortcuts.</p>
+      <p>Additionally, we propose that vulnerability varies significantly with levels of digital literacy. Consumers with low digital literacy may be more vulnerable to basic tactics, while consumers with high literacy may be vulnerable to more sophisticated tactics that circumvent their critical awareness. Finally, we expect different sociodemographic groups to experience vulnerability in distinct ways — not because of essential characteristics, but because of differences in usage patterns, available resources and exposure to specific practices.</p>
+      <p>The third set of hypotheses explores moderators of algorithmic-vulnerability effects. We propose that digital literacy reduces, but does not eliminate, vulnerability. Even highly digitally literate consumers remain vulnerable to sophisticated personalization tactics and well-camouflaged dark patterns. Persuasion knowledge, per the PKM, should moderate impacts, but its effectiveness will be limited by system opacity. Situational contexts, such as time scarcity or cognitive stress, should amplify vulnerability by reducing the cognitive resources available for critical evaluation.</p>
+      <p>The fourth set of hypotheses addresses interventions. We propose that effective interventions can be developed at three levels. At the individual level, education about algorithmic tactics and detection tools can empower consumers. At the interface level, redesign guided by ethical principles and protective "nudges" can reduce exploitation. At the systemic level, appropriate regulation and incentives for ethical design can create structures that favor protection.</p>
+      <p>The fifth set of hypotheses holds that effective and sustainable solutions require a multilevel approach, combining the actions of regulators, firms, consumers and civil society. Interventions isolated at a single level tend to be circumvented or show limited effectiveness. Only through coordination among stakeholders is it possible to create a digital ecosystem that balances innovation and protection sustainably.</p>
+    </div>
+  </section>
+
+  <!-- METODOLOGIA -->
+  <section id="metodo">
+    <h2><span class="num">05</span><span class="lang-pt">Metodologia</span><span class="lang-en">Methodology</span></h2>
+    <div class="lang-pt">
+      <p>O projeto adota uma epistemologia pragmática, reconhecendo que diferentes questões de pesquisa requerem diferentes métodos. Valorizamos tanto evidências qualitativas, que oferecem profundidade e compreensão contextual, quanto evidências quantitativas, que são escaláveis e generalizáveis. O design geral emprega abordagem sequencial de múltiplos métodos, onde cada fase informa a seguinte, combinando métodos qualitativos, quantitativos e experimentais.</p>
+      <p>A primeira fase, com duração prevista de dezoito meses, foca na descoberta de mecanismos. O objetivo é identificar, através de pesquisa qualitativa profunda, os mecanismos específicos pelos quais algoritmos constroem vulnerabilidade arquitetural. Serão conduzidas entre quarenta e sessenta entrevistas em profundidade com consumidores adultos que utilizam plataformas digitais regularmente. As entrevistas serão semiestruturadas, com duração entre sessenta e noventa minutos, explorando experiências específicas em que participantes sentiram-se influenciados, manipulados ou vulneráveis em contextos digitais.</p>
+      <p>A análise empregará análise temática reflexiva, seguindo protocolos estabelecidos na literatura qualitativa. O processo será iterativo, com codificação aberta inicial seguida de refinamento progressivo de temas. Utilizaremos software de análise qualitativa para gerenciar dados e facilitar triangulação. A validade será assegurada através de triangulação de fontes, verificação com participantes, manutenção de trilha de auditoria completa e reflexividade explícita do pesquisador sobre suas posições e possíveis vieses.</p>
+      <p>A segunda fase emprega análise qualitativa comparativa (QCA) para mapear manifestações de vulnerabilidade em diferentes contextos. O QCA é um método configuracional que identifica combinações de condições que levam a determinados resultados. Diferentemente de métodos correlacionais tradicionais, o QCA assume causalidade complexa, em que múltiplos caminhos podem levar ao mesmo resultado e a presença de uma condição pode ter efeitos diferentes dependendo de outras condições presentes.</p>
+      <p>Examinaremos quatro contextos principais: comércio eletrônico, redes sociais, serviços de streaming e aplicativos de delivery. Para cada contexto, coletaremos dados sobre características do consumidor, características da plataforma e manifestações de vulnerabilidade. A análise identificará configurações causais que produzem alta vulnerabilidade, permitindo compreender como diferentes fatores se combinam em diferentes contextos.</p>
+      <p>A terceira fase utiliza experimentos controlados para testar moderadores e intervenções. Serão conduzidos entre seis e oito experimentos, cada um com amostras entre cento e cinquenta e trezentos participantes. Os experimentos empregarão designs between-subjects, manipulando características de interfaces algorítmicas e medindo decisões de consumo, percepções de vulnerabilidade e processos psicológicos subjacentes.</p>
+      <p>Os experimentos testarão especificamente como literacy digital, conhecimento de persuasão e contexto situacional moderam efeitos de diferentes táticas algorítmicas. Posteriormente, testarão a eficácia de intervenções em três níveis: avisos educacionais e ferramentas de detecção no nível individual, modificações de interface e nudges protetivos no nível interacional, e simulações de diferentes regimes regulatórios no nível sistêmico.</p>
+      <p>A quarta fase integra achados através de meta-síntese e desenvolve frameworks aplicados. Conduziremos workshops deliberativos com stakeholders, incluindo representantes de órgãos reguladores como SENACON e ANPD, empresas de tecnologia, organizações de defesa do consumidor e consumidores. Utilizaremos método Delphi modificado para buscar consenso sobre princípios e práticas de proteção ao consumidor em contextos algorítmicos.</p>
+      <p>O rigor metodológico será assegurado através de múltiplas estratégias. Na pesquisa qualitativa, além das estratégias já mencionadas, documentaremos decisões metodológicas e manteremos reflexividade contínua. Na pesquisa quantitativa e experimental, pré-registraremos hipóteses e planos de análise, conduziremos análises de sensibilidade, validaremos instrumentos através de análise fatorial confirmatória e testaremos a robustez dos resultados a especificações alternativas. Todos os dados e códigos de análise serão disponibilizados publicamente, respeitando questões de privacidade, para facilitar verificação e replicação.</p>
+    </div>
+    <div class="lang-en">
+      <p>The project adopts a pragmatic epistemology, recognizing that different research questions require different methods. We value both qualitative evidence, which offers depth and contextual understanding, and quantitative evidence, which is scalable and generalizable. The overall design employs a sequential multi-method approach in which each phase informs the next, combining qualitative, quantitative and experimental methods.</p>
+      <p>The first phase, with an expected duration of eighteen months, focuses on mechanism discovery. The goal is to identify, through in-depth qualitative research, the specific mechanisms through which algorithms build architectural vulnerability. Between forty and sixty in-depth interviews will be conducted with adult consumers who regularly use digital platforms. The interviews will be semi-structured, lasting between sixty and ninety minutes, exploring specific experiences in which participants felt influenced, manipulated or vulnerable in digital contexts.</p>
+      <p>The analysis will employ reflexive thematic analysis, following protocols established in the qualitative literature. The process will be iterative, with initial open coding followed by progressive refinement of themes. We will use qualitative-analysis software to manage data and facilitate triangulation. Validity will be ensured through source triangulation, member checking, the maintenance of a complete audit trail, and explicit researcher reflexivity regarding positions and possible biases.</p>
+      <p>The second phase employs qualitative comparative analysis (QCA) to map manifestations of vulnerability across different contexts. QCA is a configurational method that identifies combinations of conditions leading to particular outcomes. Unlike traditional correlational methods, QCA assumes complex causality, in which multiple paths can lead to the same outcome and the presence of one condition can have different effects depending on other conditions present.</p>
+      <p>We will examine four main contexts: e-commerce, social media, streaming services and delivery apps. For each context, we will collect data on consumer characteristics, platform characteristics and manifestations of vulnerability. The analysis will identify causal configurations that produce high vulnerability, allowing us to understand how different factors combine across different contexts.</p>
+      <p>The third phase uses controlled experiments to test moderators and interventions. Between six and eight experiments will be conducted, each with samples between one hundred and fifty and three hundred participants. The experiments will employ between-subjects designs, manipulating features of algorithmic interfaces and measuring consumption decisions, perceptions of vulnerability and underlying psychological processes.</p>
+      <p>The experiments will specifically test how digital literacy, persuasion knowledge and situational context moderate the effects of different algorithmic tactics. Subsequently, they will test the effectiveness of interventions at three levels: educational warnings and detection tools at the individual level, interface modifications and protective nudges at the interactional level, and simulations of different regulatory regimes at the systemic level.</p>
+      <p>The fourth phase integrates findings through meta-synthesis and develops applied frameworks. We will conduct deliberative workshops with stakeholders, including representatives of regulatory bodies such as SENACON and ANPD, technology firms, consumer-advocacy organizations and consumers. We will use a modified Delphi method to seek consensus on principles and practices for consumer protection in algorithmic contexts.</p>
+      <p>Methodological rigor will be ensured through multiple strategies. In the qualitative research, beyond the strategies already mentioned, we will document methodological decisions and maintain continuous reflexivity. In the quantitative and experimental research, we will pre-register hypotheses and analysis plans, conduct sensitivity analyses, validate instruments through confirmatory factor analysis, and test the robustness of results to alternative specifications. All data and analysis code will be made publicly available, subject to privacy considerations, to facilitate verification and replication.</p>
+    </div>
+  </section>
+
+  <!-- RESULTADOS -->
+  <section id="resultados">
+    <h2><span class="num">06</span><span class="lang-pt">Resultados Esperados</span><span class="lang-en">Expected Results</span></h2>
+    <div class="lang-pt">
+      <p>O programa espera gerar entre doze e quinze artigos científicos publicados em periódicos internacionais de alto impacto. No primeiro ano, esperamos submeter artigos sobre mecanismos de vulnerabilidade algorítmica e sobre dark patterns e exploração de vieses cognitivos a periódicos como Journal of Consumer Research e Journal of Marketing. No segundo ano, artigos sobre modelagem de vulnerabilidade personalizada e manifestações em múltiplos contextos serão direcionados a periódicos como Marketing Science e Journal of the Academy of Marketing Science.</p>
+      <p>No terceiro ano, quando resultados experimentais estiverem disponíveis, artigos sobre eficácia de intervenções e redesign de interfaces serão submetidos a periódicos como Journal of Consumer Psychology e Information Systems Research. Artigos adicionais em periódicos especializados abordarão frameworks regulatórios, moderadores psicológicos e perspectivas críticas sobre algoritmos e consumo.</p>
+      <p>Ao final do programa, planejamos consolidar os achados em um livro acadêmico, provisoriamente intitulado <em>Algorithmic Vulnerability: Understanding and Protecting Consumers in the AI Era</em>, a ser submetido a editoras acadêmicas internacionais de prestígio. O livro oferecerá tratamento abrangente e integrado do tema, acessível tanto a acadêmicos quanto a profissionais e formuladores de políticas.</p>
+      <p>O programa formará recursos humanos qualificados, incluindo entre três e quatro doutorandos e entre quatro e seis mestrandos. Adicionalmente, entre seis e oito estudantes de iniciação científica participarão em diferentes fases do projeto, recebendo treinamento em métodos de pesquisa avançados.</p>
+      <p>Além de produtos científicos, o programa gerará produtos aplicados para diferentes stakeholders. Para reguladores, desenvolveremos framework de avaliação de vulnerabilidade algorítmica, diretrizes práticas para enforcement da LGPD e do CDC em contextos digitais, e toolkit de auditoria de algoritmos. Para empresas, produziremos guia de design ético de algoritmos, checklist de compliance ético e documentação de casos de boas práticas. Para consumidores, criaremos cartilha de proteção digital em linguagem acessível, ferramentas de detecção de dark patterns e recursos educacionais sobre vulnerabilidade algorítmica.</p>
+      <p>Os impactos esperados são modestos, mas significativos, em três dimensões. Cientificamente, esperamos contribuir para estabelecer um novo paradigma teórico sobre vulnerabilidade algorítmica, criar um framework integrativo de múltiplos métodos que possa ser utilizado por outros pesquisadores, e influenciar a agenda internacional de pesquisa nesta área emergente. Socialmente, esperamos que o conhecimento gerado possa empoderar consumidores vulneráveis, subsidiar o desenvolvimento de políticas públicas por órgãos como SENACON, ANPD e PROCONs, e promover debate público mais informado sobre algoritmos e consumo.</p>
+      <p>Economicamente, esperamos que frameworks para design ético contribuam para equilibrar inovação tecnológica e proteção ao consumidor, potencialmente reduzindo danos econômicos causados por práticas predatórias e fomentando o desenvolvimento de modelos de negócio mais sustentáveis que não dependam de exploração de vulnerabilidades.</p>
+    </div>
+    <div class="lang-en">
+      <p>The program expects to produce between twelve and fifteen scientific articles published in high-impact international journals. In the first year, we expect to submit articles on the mechanisms of algorithmic vulnerability and on dark patterns and cognitive-bias exploitation to journals such as the Journal of Consumer Research and the Journal of Marketing. In the second year, articles on modeling personalized vulnerability and on manifestations across multiple contexts will be directed to journals such as Marketing Science and the Journal of the Academy of Marketing Science.</p>
+      <p>In the third year, when experimental results are available, articles on intervention effectiveness and interface redesign will be submitted to journals such as the Journal of Consumer Psychology and Information Systems Research. Additional articles in specialized journals will address regulatory frameworks, psychological moderators and critical perspectives on algorithms and consumption.</p>
+      <p>At the end of the program, we plan to consolidate the findings into an academic book, provisionally titled <em>Algorithmic Vulnerability: Understanding and Protecting Consumers in the AI Era</em>, to be submitted to prestigious international academic publishers. The book will offer comprehensive, integrated treatment of the topic, accessible to academics, practitioners and policymakers alike.</p>
+      <p>The program will train qualified human resources, including three to four doctoral students and four to six master's students. Additionally, six to eight undergraduate research students will participate in different phases of the project, receiving training in advanced research methods.</p>
+      <p>Beyond scientific outputs, the program will generate applied products for different stakeholders. For regulators, we will develop an algorithmic-vulnerability assessment framework, practical guidelines for enforcing the LGPD and the Consumer Defense Code in digital contexts, and an algorithm-audit toolkit. For firms, we will produce a guide to ethical algorithm design, an ethical-compliance checklist and documented best-practice cases. For consumers, we will create a digital-protection guide in accessible language, dark-pattern detection tools and educational resources on algorithmic vulnerability.</p>
+      <p>The expected impacts are modest but significant across three dimensions. Scientifically, we expect to contribute to establishing a new theoretical paradigm on algorithmic vulnerability, to create an integrative multi-method framework usable by other researchers, and to influence the international research agenda in this emerging area. Socially, we expect the knowledge generated to empower vulnerable consumers, to inform the development of public policy by bodies such as SENACON, ANPD and the PROCONs, and to foster a better-informed public debate on algorithms and consumption.</p>
+      <p>Economically, we expect frameworks for ethical design to help balance technological innovation and consumer protection, potentially reducing the economic harm caused by predatory practices and fostering the development of more sustainable business models that do not rely on the exploitation of vulnerabilities.</p>
+    </div>
+  </section>
+
+  <!-- CONTRIBUIÇÕES -->
+  <section id="contribuicoes">
+    <h2><span class="num">07</span><span class="lang-pt">Contribuições Potenciais</span><span class="lang-en">Potential Contributions</span></h2>
+    <div class="lang-pt">
+      <p>O projeto oferece contribuições em múltiplas dimensões, começando pelo desenvolvimento teórico. A principal contribuição teórica será a articulação do conceito de vulnerabilidade arquitetural, distinguindo-o claramente de conceitos tradicionais de vulnerabilidade demográfica e situacional. Esta nova conceituação permitirá compreender como características do ambiente digital, e não apenas características dos consumidores, criam condições de vulnerabilidade. O modelo multinível proposto integrará perspectivas que atualmente permanecem fragmentadas em diferentes literaturas.</p>
+      <p>O projeto também avançará teorias existentes. Estenderá o Persuasion Knowledge Model para contextos algorítmicos, examinando como e quando o conhecimento de persuasão opera (ou falha) em ambientes opacos e personalizados. Contribuirá para os estudos críticos de algoritmos ao fornecer evidências empíricas rigorosas sobre mecanismos específicos de viés e exploração, complementando análises críticas conceituais com dados sistemáticos. Expandirá a literatura sobre vulnerabilidade do consumidor ao incorporar dimensões tecnológicas que não eram centrais em formulações anteriores.</p>
+      <p>Metodologicamente, o projeto demonstrará um modelo de integração de métodos qualitativos, quantitativos e experimentais em estudos sobre consumo e tecnologia. Desenvolverá protocolos específicos, como métodos de análise configuracional (QCA) para vulnerabilidade e frameworks de experimentos ecologicamente válidos em contextos digitais. Criará um toolkit de análise de dark patterns que possa ser utilizado por outros pesquisadores. Esses desenvolvimentos metodológicos serão úteis além deste projeto específico.</p>
+      <p>As contribuições práticas focarão na aplicabilidade para diferentes stakeholders. Para reguladores, o framework de avaliação de vulnerabilidade será operacionalizável, isto é, traduzível em protocolos de auditoria e fiscalização. As diretrizes para enforcement serão baseadas em evidências empíricas, não apenas em princípios abstratos. Para empresas, o guia de design ético explicitará trade-offs entre diferentes objetivos, reconhecendo tensões reais entre engajamento e proteção, e oferecerá um processo prático de avaliação de impacto em vulnerabilidade.</p>
+      <p>Para consumidores, recursos educacionais serão desenvolvidos em linguagem acessível e testados quanto à eficácia em aumentar a capacidade de detecção e resistência. Ferramentas práticas de proteção serão prototipadas e avaliadas quanto à usabilidade e efetividade. Para a sociedade civil, o projeto fornecerá evidências que podem subsidiar advocacy e o desenvolvimento de ferramentas de monitoramento de práticas empresariais.</p>
+      <p>Quanto a políticas públicas, o projeto poderá subsidiar o aprimoramento da regulação brasileira, particularmente fornecendo evidências para discussões sobre a aplicação da LGPD em contextos de vulnerabilidade do consumidor e sobre a atualização do Código de Defesa do Consumidor para contextos digitais. Poderá também fornecer input para discussões sobre a Estratégia Nacional de IA. Internacionalmente, oferecerá uma perspectiva de mercado emergente que pode complementar discussões dominadas por contextos de mercados desenvolvidos.</p>
+      <p>Em termos de impacto científico de longo prazo, o projeto estabelecerá uma linha de pesquisa sustentável no Brasil sobre algoritmos, consumo e vulnerabilidade. Formará uma nova geração de pesquisadores treinados tanto em métodos rigorosos quanto em questões críticas sobre tecnologia e sociedade. Criará infraestrutura de conhecimento, incluindo datasets que podem ser disponibilizados para pesquisa futura, protocolos metodológicos replicáveis e instrumentos de medida validados que outros pesquisadores poderão utilizar.</p>
+      <p>As contribuições propostas são significativas, mas realistas. Reconhecemos que um programa de quatro anos, mesmo bem executado, não resolverá todos os problemas relacionados à vulnerabilidade algorítmica. A contribuição principal será estabelecer fundamentos teóricos, metodológicos e empíricos sólidos sobre os quais pesquisas futuras poderão construir. Se o projeto conseguir articular claramente o conceito de vulnerabilidade arquitetural, demonstrar sua relevância empírica, identificar mecanismos centrais de criação de vulnerabilidade e oferecer direções iniciais para proteção, terá alcançado seus objetivos.</p>
+    </div>
+    <div class="lang-en">
+      <p>The project offers contributions across multiple dimensions, beginning with theoretical development. The main theoretical contribution will be the articulation of the concept of architectural vulnerability, clearly distinguishing it from traditional concepts of demographic and situational vulnerability. This new conceptualization will make it possible to understand how features of the digital environment — and not only consumers' characteristics — create conditions of vulnerability. The proposed multilevel model will integrate perspectives that currently remain fragmented across different literatures.</p>
+      <p>The project will also advance existing theories. It will extend the Persuasion Knowledge Model to algorithmic contexts, examining how and when persuasion knowledge operates (or fails) in opaque and personalized environments. It will contribute to critical algorithm studies by providing rigorous empirical evidence on specific mechanisms of bias and exploitation, complementing conceptual critical analyses with systematic data. It will expand the consumer-vulnerability literature by incorporating technological dimensions that were not central in earlier formulations.</p>
+      <p>Methodologically, the project will demonstrate a model for integrating qualitative, quantitative and experimental methods in studies of consumption and technology. It will develop specific protocols, such as configurational analysis (QCA) methods for vulnerability and frameworks for ecologically valid experiments in digital contexts. It will create a dark-pattern analysis toolkit usable by other researchers. These methodological developments will be useful beyond this specific project.</p>
+      <p>The practical contributions will focus on applicability for different stakeholders. For regulators, the vulnerability-assessment framework will be operationalizable — that is, translatable into audit and oversight protocols. The enforcement guidelines will be based on empirical evidence, not merely abstract principles. For firms, the ethical-design guide will make explicit the trade-offs among different objectives, recognizing real tensions between engagement and protection, and will offer a practical process for vulnerability-impact assessment.</p>
+      <p>For consumers, educational resources will be developed in accessible language and tested for their effectiveness in increasing detection and resistance capacity. Practical protection tools will be prototyped and evaluated for usability and effectiveness. For civil society, the project will provide evidence that can support advocacy and the development of tools for monitoring corporate practices.</p>
+      <p>As for public policy, the project may support the improvement of Brazilian regulation, particularly by providing evidence for discussions on applying the LGPD in contexts of consumer vulnerability and on updating the Consumer Defense Code for digital contexts. It may also provide input for discussions on the National AI Strategy. Internationally, it will offer an emerging-market perspective that can complement discussions dominated by developed-market contexts.</p>
+      <p>In terms of long-term scientific impact, the project will establish a sustainable research line in Brazil on algorithms, consumption and vulnerability. It will train a new generation of researchers skilled in both rigorous methods and critical questions about technology and society. It will create knowledge infrastructure, including datasets that can be made available for future research, replicable methodological protocols and validated measurement instruments that other researchers may use.</p>
+      <p>The proposed contributions are significant but realistic. We recognize that a four-year program, even well executed, will not solve every problem related to algorithmic vulnerability. The main contribution will be to establish solid theoretical, methodological and empirical foundations on which future research can build. If the project succeeds in clearly articulating the concept of architectural vulnerability, demonstrating its empirical relevance, identifying central mechanisms of vulnerability creation and offering initial directions for protection, it will have achieved its objectives.</p>
+    </div>
+  </section>
+
+  <!-- CONSIDERAÇÕES FINAIS -->
+  <section id="final">
+    <h2><span class="num">08</span><span class="lang-pt">Considerações Finais</span><span class="lang-en">Closing Remarks</span></h2>
+    <div class="lang-pt">
+      <p>Este projeto de pesquisa situa-se na interseção entre avanço tecnológico e proteção do consumidor, área que se tornará progressivamente mais importante à medida que algoritmos de inteligência artificial medeiam proporções crescentes da vida social e econômica. A vulnerabilidade algorítmica representa um desafio teórico, empírico e prático que requer abordagem sistemática, multimétodo e interdisciplinar. O programa proposto oferece tal abordagem, combinando rigor científico com relevância aplicada e integrando perspectivas que atualmente permanecem fragmentadas.</p>
+      <p>O contexto brasileiro oferece uma oportunidade única para este estudo. Como economia emergente com rápida adoção de tecnologias digitais e regulação em desenvolvimento, o Brasil pode servir como laboratório para compreender como a vulnerabilidade algorítmica se manifesta em contextos diversos e como diferentes abordagens de proteção podem ser eficazes. Os achados terão relevância tanto local quanto internacional.</p>
+      <p>O programa está desenhado para gerar conhecimento científico rigoroso, publicável em periódicos de alto impacto, formar recursos humanos qualificados e produzir conhecimento aplicável que possa subsidiar políticas públicas e práticas empresariais. Ao final dos quatro anos, esperamos ter estabelecido fundamentos sólidos para uma agenda de pesquisa sustentável sobre vulnerabilidade algorítmica no Brasil, contribuído para discussões internacionais sobre o tema e oferecido direções práticas para a proteção de consumidores na era da inteligência artificial.</p>
+      <div class="budget">
+        <span class="lang-pt"><b>Orçamento (Ano 1):</b> R$ 180.000</span><span class="lang-en"><b>Budget (Year 1):</b> R$ 180,000</span>
+        <span class="lang-pt"><b>Duração:</b> 48 meses</span><span class="lang-en"><b>Duration:</b> 48 months</span>
+        <span class="lang-pt"><b>Período:</b> jan/2026 – dez/2030</span><span class="lang-en"><b>Period:</b> Jan/2026 – Dec/2030</span>
+      </div>
+    </div>
+    <div class="lang-en">
+      <p>This research project sits at the intersection of technological advancement and consumer protection — an area that will become progressively more important as artificial intelligence algorithms mediate growing proportions of social and economic life. Algorithmic vulnerability represents a theoretical, empirical and practical challenge that requires a systematic, multi-method and interdisciplinary approach. The proposed program offers such an approach, combining scientific rigor with applied relevance and integrating perspectives that currently remain fragmented.</p>
+      <p>The Brazilian context offers a unique opportunity for this study. As an emerging economy with rapid adoption of digital technologies and developing regulation, Brazil can serve as a laboratory for understanding how algorithmic vulnerability manifests across diverse contexts and how different protection approaches can be effective. The findings will have both local and international relevance.</p>
+      <p>The program is designed to generate rigorous scientific knowledge publishable in high-impact journals, to train qualified human resources, and to produce applicable knowledge that can inform public policy and corporate practice. By the end of the four years, we expect to have established solid foundations for a sustainable research agenda on algorithmic vulnerability in Brazil, contributed to international discussions on the topic, and offered practical directions for protecting consumers in the age of artificial intelligence.</p>
+      <div class="budget">
+        <span class="lang-en"><b>Budget (Year 1):</b> R$ 180,000</span>
+        <span class="lang-en"><b>Duration:</b> 48 months</span>
+        <span class="lang-en"><b>Period:</b> Jan/2026 – Dec/2030</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- REFERÊNCIAS -->
+  <section id="refs">
+    <h2><span class="num">09</span><span class="lang-pt">Referências</span><span class="lang-en">References</span></h2>
+    <div class="refs">
+      <p>Baker, S. M., Gentry, J. W., &amp; Rittenburg, T. L. (2005). Building understanding of the domain of consumer vulnerability. <em>Journal of Macromarketing, 25</em>(2), 128–139.</p>
+      <p>Braun, V., &amp; Clarke, V. (2019). Reflecting on reflexive thematic analysis. <em>Qualitative Research in Sport, Exercise and Health, 11</em>(4), 589–597.</p>
+      <p>Davenport, T., Guha, A., Grewal, D., &amp; Bressgott, T. (2020). How artificial intelligence will change the future of marketing. <em>Journal of the Academy of Marketing Science, 48</em>(1), 24–42.</p>
+      <p>Friestad, M., &amp; Wright, P. (1994). The persuasion knowledge model: How people cope with persuasion attempts. <em>Journal of Consumer Research, 21</em>(1), 1–31.</p>
+      <p>Gillespie, T. (2014). The relevance of algorithms. In T. Gillespie, P. J. Boczkowski, &amp; K. A. Foot (Eds.), <em>Media technologies: Essays on communication, materiality, and society</em> (pp. 167–194). MIT Press.</p>
+      <p>Helberger, N., Araujo, T., &amp; de Vreese, C. H. (2020). Who is the fairest of them all? Public attitudes and expectations regarding automated decision-making. <em>Computer Law &amp; Security Review, 39</em>, 105456.</p>
+      <p>Kahneman, D. (2011). <em>Thinking, fast and slow.</em> Macmillan.</p>
+      <p>Mathur, A., Acar, G., Friedman, M. J., Lucherini, E., Mayer, J., Chetty, M., &amp; Narayanan, A. (2019). Dark patterns at scale: Findings from a crawl of 11K shopping websites. <em>Proceedings of the ACM on Human-Computer Interaction, 3</em>(CSCW), 1–32.</p>
+      <p>Morgan, D. L. (2014). Pragmatism as a paradigm for social research. <em>Qualitative Inquiry, 20</em>(8), 1045–1053.</p>
+      <p>Noble, S. U. (2018). <em>Algorithms of oppression: How search engines reinforce racism.</em> NYU Press.</p>
+      <p>O'Neil, C. (2016). <em>Weapons of math destruction: How big data increases inequality and threatens democracy.</em> Crown.</p>
+      <p>Schneider, C. Q., &amp; Wagemann, C. (2012). <em>Set-theoretic methods for the social sciences: A guide to qualitative comparative analysis.</em> Cambridge University Press.</p>
+      <p>Susser, D., Roessler, B., &amp; Nissenbaum, H. (2019). Online manipulation: Hidden influences in a digital world. <em>Georgetown Law Technology Review, 4</em>, 1–45.</p>
+      <p>Zuboff, S. (2019). <em>The age of surveillance capitalism: The fight for a human future at the new frontier of power.</em> PublicAffairs.</p>
+      <p>Zwick, D., Bonsu, S. K., &amp; Darmody, A. (2008). Putting consumers to work: 'Co-creation' and new marketing govern-mentality. <em>Journal of Consumer Culture, 8</em>(2), 163–196.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot">
+    <span>© 2026 Leonardo Vils · <span class="lang-pt">Conteúdo sob</span><span class="lang-en">Content under</span> <a href="LICENSE">CC BY 4.0</a></span>
+    <span><a href="index.html"><span class="lang-pt">← Voltar ao início</span><span class="lang-en">← Back to home</span></a></span>
+  </div>
+</footer>
+
+<script>
+function setLang(l){
+  document.body.classList.toggle('en', l==='en');
+  document.getElementById('ptBtn').classList.toggle('on', l==='pt');
+  document.getElementById('enBtn').classList.toggle('on', l==='en');
+  document.documentElement.lang = (l==='en') ? 'en' : 'pt-BR';
+}
+</script>
+</body>
+</html>

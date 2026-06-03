@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VUNERA — Vulnerabilidade Algorítmica no Consumo</title>
+<meta name="description" content="Programa de pesquisa sobre vulnerabilidade algorítmica no consumo na era da IA (2026–2030). Prof. Leonardo Vils, PPGA/UNINOVE.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Libre+Franklin:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f6f2e9;
+    --paper-2:#efe9db;
+    --ink:#1c2433;
+    --ink-soft:#46505f;
+    --navy:#13294b;
+    --navy-deep:#0c1c34;
+    --accent:#9a6b2f;
+    --accent-bright:#c1873d;
+    --line:rgba(28,36,51,.14);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    font-family:"Libre Franklin",system-ui,sans-serif;
+    background:
+      radial-gradient(1200px 600px at 80% -10%, rgba(19,41,75,.06), transparent 60%),
+      radial-gradient(900px 500px at -10% 110%, rgba(154,107,47,.07), transparent 55%),
+      var(--paper);
+    color:var(--ink);
+    line-height:1.6;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{width:100%;max-width:980px;margin:0 auto;padding:clamp(2.5rem,6vw,5rem) clamp(1.4rem,5vw,3rem)}
+  main{flex:1}
+
+  /* page-load stagger */
+  .reveal{opacity:0;transform:translateY(14px);animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
+  .d1{animation-delay:.05s}.d2{animation-delay:.18s}.d3{animation-delay:.32s}
+  .d4{animation-delay:.46s}.d5{animation-delay:.6s}.d6{animation-delay:.74s}
+  @keyframes rise{to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){.reveal{animation:none;opacity:1;transform:none}}
+
+  .eyebrow{
+    font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--accent);font-weight:600;
+    display:flex;align-items:center;gap:.8rem;
+  }
+  .eyebrow::before{content:"";height:1px;width:2.4rem;background:var(--accent);opacity:.6}
+
+  h1{
+    font-family:"Fraunces",Georgia,serif;
+    font-weight:600;
+    font-size:clamp(3.4rem,12vw,7rem);
+    line-height:.95;
+    letter-spacing:-.01em;
+    color:var(--navy-deep);
+    margin:.7rem 0 .2rem;
+  }
+  .subtitle{
+    font-family:"Fraunces",Georgia,serif;
+    font-style:italic;
+    font-weight:400;
+    font-size:clamp(1.25rem,3.6vw,1.85rem);
+    color:var(--ink-soft);
+    max-width:30ch;
+  }
+  .meta{
+    margin-top:1.4rem;font-size:.92rem;color:var(--ink-soft);
+    display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;
+  }
+  .meta span{display:inline-flex;align-items:center;gap:.45rem}
+  .dot{width:5px;height:5px;border-radius:50%;background:var(--accent);display:inline-block}
+
+  .question{
+    margin:clamp(2.5rem,6vw,3.6rem) 0;
+    padding:clamp(1.4rem,4vw,2.2rem) clamp(1.6rem,4vw,2.4rem);
+    border-left:3px solid var(--accent);
+    background:linear-gradient(180deg, rgba(255,255,255,.5), rgba(255,255,255,.2));
+    border-radius:0 10px 10px 0;
+  }
+  .question .label{font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:600}
+  .question p{
+    font-family:"Fraunces",Georgia,serif;
+    font-size:clamp(1.15rem,2.8vw,1.5rem);
+    line-height:1.4;color:var(--navy);margin-top:.5rem;max-width:54ch;
+  }
+
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem;margin-top:.5rem}
+  @media (max-width:620px){.cards{grid-template-columns:1fr}}
+  .card{
+    display:block;text-decoration:none;color:inherit;
+    background:rgba(255,255,255,.55);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:1.5rem 1.5rem 1.35rem;
+    transition:transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s, border-color .35s;
+    position:relative;overflow:hidden;
+  }
+  .card::after{
+    content:"→";position:absolute;top:1.4rem;right:1.45rem;
+    font-size:1.2rem;color:var(--accent);
+    transition:transform .35s cubic-bezier(.2,.7,.2,1);
+  }
+  .card:hover{transform:translateY(-4px);box-shadow:0 18px 40px -22px rgba(12,28,52,.5);border-color:rgba(154,107,47,.5)}
+  .card:hover::after{transform:translate(4px,-2px)}
+  .card .k{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:600}
+  .card h2{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:1.5rem;color:var(--navy-deep);margin:.4rem 0 .5rem}
+  .card p{font-size:.92rem;color:var(--ink-soft);max-width:34ch}
+
+  .pillars{margin-top:clamp(2.6rem,6vw,3.4rem)}
+  .pillars h3{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:1.15rem;color:var(--navy);margin-bottom:1rem}
+  .pcols{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+  @media (max-width:620px){.pcols{grid-template-columns:1fr}}
+  .pcol{border-top:2px solid var(--line);padding-top:.8rem}
+  .pcol .n{font-family:"Fraunces",serif;font-size:1.4rem;color:var(--accent);font-weight:600}
+  .pcol strong{display:block;color:var(--navy-deep);font-size:.95rem;margin:.25rem 0 .25rem}
+  .pcol span{font-size:.85rem;color:var(--ink-soft)}
+
+  footer{border-top:1px solid var(--line);background:rgba(255,255,255,.25)}
+  .foot{max-width:980px;margin:0 auto;padding:1.8rem clamp(1.4rem,5vw,3rem);
+    display:flex;flex-wrap:wrap;justify-content:space-between;gap:.8rem;
+    font-size:.85rem;color:var(--ink-soft)}
+  .foot a{color:var(--navy);text-decoration:none;border-bottom:1px solid var(--line)}
+  .foot a:hover{border-color:var(--accent)}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <p class="eyebrow reveal d1">Programa de Pesquisa &middot; 2026–2030</p>
+  <h1 class="reveal d1">VUNERA</h1>
+  <p class="subtitle reveal d2">Vulnerabilidade Algorítmica no Consumo: mecanismos, manifestações e mitigação na era da IA</p>
+  <div class="meta reveal d3">
+    <span><i class="dot"></i> Prof. Leonardo Vils</span>
+    <span><i class="dot"></i> PPGA · UNINOVE</span>
+    <span><i class="dot"></i> Métodos mistos sequenciais</span>
+  </div>
+
+  <div class="question reveal d3">
+    <div class="label">Pergunta central</div>
+    <p>Como sistemas de inteligência artificial em plataformas digitais criam, amplificam e potencialmente mitigam a vulnerabilidade do consumidor?</p>
+  </div>
+
+  <div class="cards reveal d4">
+    <a class="card" href="projeto_vunera.html">
+      <div class="k">Documento</div>
+      <h2>O Projeto</h2>
+      <p>Texto completo do programa, bilíngue (PT/EN): referencial, hipóteses, métodos e contribuições.</p>
+    </a>
+    <a class="card" href="hub_vunera.html">
+      <div class="k">Coordenação</div>
+      <h2>Hub de Orientação</h2>
+      <p>Mapa do programa, linhas de pesquisa, priorização, alinhamento de projetos, metas e cronograma.</p>
+    </a>
+  </div>
+
+  <section class="pillars reveal d5">
+    <h3>Três pilares teóricos</h3>
+    <div class="pcols">
+      <div class="pcol">
+        <div class="n">01</div>
+        <strong>Vulnerabilidade do consumidor</strong>
+        <span>Estendida ao conceito de <em>vulnerabilidade arquitetural</em> — criada pelo próprio design dos sistemas.</span>
+      </div>
+      <div class="pcol">
+        <div class="n">02</div>
+        <strong>Persuasion Knowledge Model</strong>
+        <span>Levado a contextos algorítmicos opacos, onde escala e personalização desafiam a defesa do consumidor.</span>
+      </div>
+      <div class="pcol">
+        <div class="n">03</div>
+        <strong>Critical Algorithm Studies</strong>
+        <span>Algoritmos não são neutros: dark patterns e arquiteturas de escolha moldam o comportamento.</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="reveal d6">
+  <div class="foot">
+    <span>© 2026 Leonardo Vils. Conteúdo sob licença <a href="LICENSE">CC BY 4.0</a>.</span>
+    <span>Programa de Pós-Graduação em Administração · UNINOVE</span>
+  </div>
+</footer>
+</body>
+</html>

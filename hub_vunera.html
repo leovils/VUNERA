@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VUNERA · Hub de Pesquisa</title>
+<style>
+:root{
+  --bg:#f7f8fa; --panel:#ffffff; --ink:#1f2933; --muted:#647084;
+  --line:#e1e5ec; --accent:#2b4c7e; --accent-soft:#eef2f8;
+  --open:#2e7d5b; --wip:#b06a14; --done:#5a6472;
+  --p1:#9b2c2c; --p2:#b06a14; --p3:#3a6ea5;
+  --radius:8px; --shadow:0 1px 3px rgba(20,30,50,.06),0 1px 2px rgba(20,30,50,.04);
+  --font:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--ink);line-height:1.6;font-size:15px}
+
+/* ---- top bar ---- */
+header{background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
+.bar{max-width:1180px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand h1{font-size:1.15rem;color:var(--accent);letter-spacing:.3px}
+.brand p{font-size:.78rem;color:var(--muted)}
+.controls{display:flex;gap:8px;align-items:center}
+.btn{border:1px solid var(--line);background:#fff;color:var(--ink);padding:7px 12px;border-radius:6px;cursor:pointer;font-size:.82rem;transition:.15s}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+/* ---- nav ---- */
+nav{background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:57px;z-index:49}
+nav ul{max-width:1180px;margin:0 auto;padding:0 24px;display:flex;gap:4px;list-style:none;overflow-x:auto}
+nav a{display:block;padding:11px 14px;font-size:.84rem;color:var(--muted);text-decoration:none;border-bottom:2px solid transparent;white-space:nowrap;cursor:pointer}
+nav a:hover{color:var(--accent)}
+nav a.active{color:var(--accent);border-bottom-color:var(--accent);font-weight:600}
+
+main{max-width:1180px;margin:0 auto;padding:28px 24px 80px}
+.view{display:none}
+.view.active{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+h2.title{font-size:1.4rem;color:var(--accent);margin-bottom:4px}
+.lead{color:var(--muted);font-size:.92rem;margin-bottom:22px;max-width:760px}
+
+/* ---- phase map ---- */
+.phases{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.phase{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.phase-h{padding:14px 16px;border-bottom:1px solid var(--line);background:var(--accent-soft)}
+.phase-h .yr{font-size:.72rem;color:var(--accent);font-weight:700;letter-spacing:.5px}
+.phase-h h3{font-size:.95rem;margin-top:2px}
+.phase-b{padding:14px 16px;font-size:.84rem;color:var(--muted)}
+.phase-b ul{list-style:none;display:flex;flex-direction:column;gap:7px}
+.phase-b li{padding-left:14px;position:relative}
+.phase-b li::before{content:"›";position:absolute;left:0;color:var(--accent);font-weight:700}
+
+/* ---- generic card grid ---- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;display:flex;flex-direction:column;gap:9px}
+.card .row{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.card h4{font-size:.98rem;color:var(--ink);line-height:1.35}
+.card .q{font-size:.85rem;color:var(--muted)}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.tag{font-size:.7rem;padding:3px 8px;border-radius:20px;background:var(--accent-soft);color:var(--accent);border:1px solid #d6e0ee}
+.tag.method{background:#f0f4f8;color:#3a5068;border-color:#dde5ee}
+.tag.phase{background:#eef6f1;color:#2e7d5b;border-color:#cfe6da}
+.badge{font-size:.7rem;font-weight:700;padding:3px 9px;border-radius:5px;white-space:nowrap}
+.badge.open{background:#e6f4ec;color:var(--open)}
+.badge.wip{background:#fbf0df;color:var(--wip)}
+.badge.done{background:#eceef1;color:var(--done)}
+.owner{font-size:.78rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:8px;margin-top:2px}
+.owner b{color:var(--ink);font-weight:600}
+
+/* ---- filters ---- */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.chip{font-size:.78rem;padding:6px 12px;border:1px solid var(--line);border-radius:20px;background:#fff;cursor:pointer;color:var(--muted)}
+.chip.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+/* ---- priority matrix ---- */
+.matrix{display:grid;grid-template-columns:120px 1fr 1fr;gap:0;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.matrix .cell{border:1px solid var(--line);padding:14px;min-height:130px}
+.matrix .axis{background:var(--accent-soft);font-size:.78rem;font-weight:700;color:var(--accent);display:flex;align-items:center;justify-content:center;text-align:center}
+.mtask{font-size:.8rem;background:#fff;border-left:3px solid var(--p3);padding:7px 9px;border-radius:4px;margin-bottom:7px;box-shadow:var(--shadow)}
+.mtask.p1{border-left-color:var(--p1)}
+.mtask.p2{border-left-color:var(--p2)}
+.mtask small{display:block;color:var(--muted);font-size:.7rem;margin-top:2px}
+.legend{display:flex;gap:16px;margin-top:14px;font-size:.78rem;color:var(--muted);flex-wrap:wrap}
+.legend span{display:flex;align-items:center;gap:6px}
+.dot{width:10px;height:10px;border-radius:50%}
+.dot.p1{background:var(--p1)}.dot.p2{background:var(--p2)}.dot.p3{background:var(--p3)}
+
+/* ---- alignment checklist ---- */
+.align-wrap{display:grid;grid-template-columns:1fr 340px;gap:20px}
+@media(max-width:880px){.align-wrap{grid-template-columns:1fr}}
+.form-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;display:flex;flex-direction:column;gap:14px}
+.field label{display:block;font-size:.82rem;font-weight:600;margin-bottom:5px;color:var(--ink)}
+.field input,.field select,.field textarea{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:6px;font-family:inherit;font-size:.86rem;background:#fff}
+.field textarea{resize:vertical;min-height:64px}
+.summary{background:var(--accent-soft);border:1px solid #d6e0ee;border-radius:var(--radius);padding:18px;position:sticky;top:120px;align-self:start}
+.summary h4{font-size:.9rem;color:var(--accent);margin-bottom:10px}
+.summary .line{font-size:.82rem;margin-bottom:9px;padding-bottom:9px;border-bottom:1px dashed #cdd9e8}
+.summary .line b{display:block;color:var(--muted);font-size:.72rem;text-transform:uppercase;letter-spacing:.4px;margin-bottom:1px}
+.summary .line span{color:var(--ink)}
+
+/* ---- products table ---- */
+table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);font-size:.85rem}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line)}
+th{background:var(--accent-soft);color:var(--accent);font-size:.76rem;text-transform:uppercase;letter-spacing:.4px}
+tr:last-child td{border-bottom:none}
+
+/* ---- data source banner ---- */
+.src{background:#fff;border:1px dashed var(--line);border-radius:var(--radius);padding:14px 16px;margin-bottom:20px;font-size:.82rem;color:var(--muted);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.src input{flex:1;min-width:240px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;font-size:.8rem}
+.src .ok{color:var(--open);font-weight:600}
+
+/* ---- timeline ---- */
+.tl{position:relative;padding-left:28px}
+.tl::before{content:"";position:absolute;left:8px;top:4px;bottom:4px;width:2px;background:var(--line)}
+.tl-item{position:relative;margin-bottom:18px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:13px 16px;box-shadow:var(--shadow)}
+.tl-item::before{content:"";position:absolute;left:-24px;top:16px;width:12px;height:12px;border-radius:50%;background:var(--accent);border:2px solid #fff}
+.tl-item .when{font-size:.74rem;color:var(--accent);font-weight:700}
+.tl-item h4{font-size:.92rem;margin:2px 0}
+.tl-item p{font-size:.82rem;color:var(--muted)}
+
+.lang-en{display:none}
+body.en .lang-pt{display:none}
+body.en .lang-en{display:inline}
+body.en .lang-en.block{display:block}
+
+footer{border-top:1px solid var(--line);background:var(--panel);padding:22px 24px;text-align:center;color:var(--muted);font-size:.78rem}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div class="brand">
+      <h1>VUNERA · <span class="lang-pt">Hub de Pesquisa</span><span class="lang-en">Research Hub</span></h1>
+      <p class="lang-pt">Coordenação de projetos de mestrado e doutorado · 2026–2030</p>
+      <p class="lang-en">Master's & doctoral project coordination · 2026–2030</p>
+    </div>
+    <div class="controls">
+      <button class="btn on" id="ptBtn" onclick="setLang('pt')">PT</button>
+      <button class="btn" id="enBtn" onclick="setLang('en')">EN</button>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <ul>
+    <li><a class="active" data-v="map"><span class="lang-pt">Mapa do Programa</span><span class="lang-en">Program Map</span></a></li>
+    <li><a data-v="lines"><span class="lang-pt">Linhas de Pesquisa</span><span class="lang-en">Research Lines</span></a></li>
+    <li><a data-v="priority"><span class="lang-pt">Priorização</span><span class="lang-en">Prioritization</span></a></li>
+    <li><a data-v="align"><span class="lang-pt">Alinhar Meu Projeto</span><span class="lang-en">Align My Project</span></a></li>
+    <li><a data-v="products"><span class="lang-pt">Produtos & Metas</span><span class="lang-en">Products & Targets</span></a></li>
+    <li><a data-v="timeline"><span class="lang-pt">Cronograma</span><span class="lang-en">Timeline</span></a></li>
+  </ul>
+</nav>
+
+<main>
+
+<!-- ============ MAP ============ -->
+<section class="view active" id="map">
+  <h2 class="title"><span class="lang-pt">Mapa do Programa</span><span class="lang-en">Program Map</span></h2>
+  <p class="lead">
+    <span class="lang-pt">As quatro fases sequenciais do VUNERA. Cada fase entrega insumos para a seguinte — por isso a ordem importa. Localize seu projeto na fase correspondente ao seu método e à sua pergunta.</span>
+    <span class="lang-en">VUNERA's four sequential phases. Each phase feeds the next — which is why order matters. Locate your project in the phase that matches your method and question.</span>
+  </p>
+  <div class="phases">
+    <div class="phase">
+      <div class="phase-h"><div class="yr"><span class="lang-pt">FASE 1 · 2026</span><span class="lang-en">PHASE 1 · 2026</span></div><h3 class="lang-pt">Descoberta de Mecanismos</h3><h3 class="lang-en">Mechanism Discovery</h3></div>
+      <div class="phase-b">
+        <ul class="lang-pt"><li>Entrevistas em profundidade</li><li>Análise temática reflexiva</li><li>Tipologia inicial</li><li>OE1 · Mecanismos</li></ul>
+        <ul class="lang-en"><li>In-depth interviews</li><li>Reflexive thematic analysis</li><li>Initial typology</li><li>SO1 · Mechanisms</li></ul>
+      </div>
+    </div>
+    <div class="phase">
+      <div class="phase-h"><div class="yr"><span class="lang-pt">FASE 2 · 2027</span><span class="lang-en">PHASE 2 · 2027</span></div><h3 class="lang-pt">Manifestações & QCA</h3><h3 class="lang-en">Manifestations & QCA</h3></div>
+      <div class="phase-b">
+        <ul class="lang-pt"><li>Surveys de larga escala</li><li>fsQCA configuracional</li><li>4 contextos de consumo</li><li>OE2 · Manifestações</li></ul>
+        <ul class="lang-en"><li>Large-scale surveys</li><li>Configurational fsQCA</li><li>4 consumption contexts</li><li>SO2 · Manifestations</li></ul>
+      </div>
+    </div>
+    <div class="phase">
+      <div class="phase-h"><div class="yr"><span class="lang-pt">FASE 3 · 2028–29</span><span class="lang-en">PHASE 3 · 2028–29</span></div><h3 class="lang-pt">Experimentos</h3><h3 class="lang-en">Experiments</h3></div>
+      <div class="phase-b">
+        <ul class="lang-pt"><li>Experimentos controlados</li><li>Moderadores (literacy, PKM)</li><li>Teste de intervenções</li><li>OE3 · OE4</li></ul>
+        <ul class="lang-en"><li>Controlled experiments</li><li>Moderators (literacy, PKM)</li><li>Intervention testing</li><li>SO3 · SO4</li></ul>
+      </div>
+    </div>
+    <div class="phase">
+      <div class="phase-h"><div class="yr"><span class="lang-pt">FASE 4 · 2030</span><span class="lang-en">PHASE 4 · 2030</span></div><h3 class="lang-pt">Integração & Políticas</h3><h3 class="lang-en">Integration & Policy</h3></div>
+      <div class="phase-b">
+        <ul class="lang-pt"><li>Meta-síntese</li><li>Workshops com stakeholders</li><li>Framework integrador</li><li>OE5 · Integração</li></ul>
+        <ul class="lang-en"><li>Meta-synthesis</li><li>Stakeholder workshops</li><li>Integrative framework</li><li>SO5 · Integration</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RESEARCH LINES ============ -->
+<section class="view" id="lines">
+  <h2 class="title"><span class="lang-pt">Linhas de Pesquisa</span><span class="lang-en">Research Lines</span></h2>
+  <p class="lead">
+    <span class="lang-pt">Subtemas derivados do programa. Cada card é uma possível dissertação ou tese. Use os filtros para achar vagas abertas e ver o que já tem orientando alocado.</span>
+    <span class="lang-en">Subtopics derived from the program. Each card is a possible thesis. Use the filters to find open slots and see who is already assigned.</span>
+  </p>
+
+  <div class="src">
+    <span class="lang-pt">📊 Fonte de dados:</span><span class="lang-en">📊 Data source:</span>
+    <input id="csvUrl" placeholder="Cole aqui a URL CSV publicada do Google Sheets (opcional)">
+    <button class="btn" onclick="loadCsv()"><span class="lang-pt">Carregar</span><span class="lang-en">Load</span></button>
+    <span id="srcStatus" class="lang-pt">usando dados-semente embutidos</span>
+    <span id="srcStatusEn" class="lang-en">using embedded seed data</span>
+  </div>
+
+  <div class="filters" id="lineFilters">
+    <span class="chip on" data-f="all"><span class="lang-pt">Todas</span><span class="lang-en">All</span></span>
+    <span class="chip" data-f="open"><span class="lang-pt">Vagas abertas</span><span class="lang-en">Open</span></span>
+    <span class="chip" data-f="wip"><span class="lang-pt">Em andamento</span><span class="lang-en">In progress</span></span>
+    <span class="chip" data-f="F1"><span class="lang-pt">Fase 1</span><span class="lang-en">Phase 1</span></span>
+    <span class="chip" data-f="F2"><span class="lang-pt">Fase 2</span><span class="lang-en">Phase 2</span></span>
+    <span class="chip" data-f="F3"><span class="lang-pt">Fase 3</span><span class="lang-en">Phase 3</span></span>
+    <span class="chip" data-f="F4"><span class="lang-pt">Fase 4</span><span class="lang-en">Phase 4</span></span>
+  </div>
+
+  <div class="grid" id="linesGrid"></div>
+</section>
+
+<!-- ============ PRIORITY ============ -->
+<section class="view" id="priority">
+  <h2 class="title"><span class="lang-pt">Priorização de Atividades</span><span class="lang-en">Activity Prioritization</span></h2>
+  <p class="lead">
+    <span class="lang-pt">Matriz urgência × dependência. O eixo de dependência é o que mais importa aqui: atividades das quais outras pesquisas dependem precisam sair primeiro, mesmo que pareçam menos urgentes.</span>
+    <span class="lang-en">Urgency × dependency matrix. The dependency axis matters most: activities that others depend on must come first, even if they seem less urgent.</span>
+  </p>
+  <div class="matrix">
+    <div class="cell axis"></div>
+    <div class="cell axis"><span class="lang-pt">Alta urgência</span><span class="lang-en">High urgency</span></div>
+    <div class="cell axis"><span class="lang-pt">Baixa urgência</span><span class="lang-en">Low urgency</span></div>
+
+    <div class="cell axis"><span class="lang-pt">Muitos dependem</span><span class="lang-en">Many depend on it</span></div>
+    <div class="cell">
+      <div class="mtask p1"><span class="lang-pt">Tipologia de mecanismos (Fase 1)</span><span class="lang-en">Mechanism typology (Phase 1)</span><small class="lang-pt">Alimenta experimentos da Fase 3</small><small class="lang-en">Feeds Phase 3 experiments</small></div>
+      <div class="mtask p1"><span class="lang-pt">Aprovação no CEP</span><span class="lang-en">Ethics (IRB) approval</span><small class="lang-pt">Bloqueia toda coleta</small><small class="lang-en">Blocks all data collection</small></div>
+      <div class="mtask p1"><span class="lang-pt">Protocolo de entrevista validado</span><span class="lang-en">Validated interview protocol</span><small class="lang-pt">Base de 40–60 entrevistas</small><small class="lang-en">Basis for 40–60 interviews</small></div>
+    </div>
+    <div class="cell">
+      <div class="mtask p2"><span class="lang-pt">Banco de escalas (literacy, PKM)</span><span class="lang-en">Scale bank (literacy, PKM)</span><small class="lang-pt">Necessário só na Fase 2–3</small><small class="lang-en">Needed only in Phase 2–3</small></div>
+      <div class="mtask p2"><span class="lang-pt">Protocolo de QCA (calibração)</span><span class="lang-en">QCA protocol (calibration)</span><small class="lang-pt">Reutilizável por vários alunos</small><small class="lang-en">Reusable across students</small></div>
+    </div>
+
+    <div class="cell axis"><span class="lang-pt">Poucos dependem</span><span class="lang-en">Few depend on it</span></div>
+    <div class="cell">
+      <div class="mtask p2"><span class="lang-pt">Submissão Paper 1 (JCB)</span><span class="lang-en">Paper 1 submission (JCB)</span><small class="lang-pt">Prazo mar/2026</small><small class="lang-en">Deadline Mar/2026</small></div>
+      <div class="mtask"><span class="lang-pt">Revisão de inglês dos papers</span><span class="lang-en">English revision of papers</span><small class="lang-pt">Por demanda</small><small class="lang-en">On demand</small></div>
+    </div>
+    <div class="cell">
+      <div class="mtask"><span class="lang-pt">Website público do projeto</span><span class="lang-en">Public project website</span><small class="lang-pt">Disseminação, sem dependências</small><small class="lang-en">Dissemination, no dependencies</small></div>
+      <div class="mtask"><span class="lang-pt">Newsletter trimestral</span><span class="lang-en">Quarterly newsletter</span><small class="lang-pt">Contínuo</small><small class="lang-en">Ongoing</small></div>
+    </div>
+  </div>
+  <div class="legend">
+    <span><span class="dot p1"></span><span class="lang-pt">Fazer primeiro</span><span class="lang-en">Do first</span></span>
+    <span><span class="dot p2"></span><span class="lang-pt">Planejar / agendar</span><span class="lang-en">Plan / schedule</span></span>
+    <span><span class="dot p3"></span><span class="lang-pt">Contínuo / delegável</span><span class="lang-en">Ongoing / delegable</span></span>
+  </div>
+</section>
+
+<!-- ============ ALIGN ============ -->
+<section class="view" id="align">
+  <h2 class="title"><span class="lang-pt">Alinhar Meu Projeto</span><span class="lang-en">Align My Project</span></h2>
+  <p class="lead">
+    <span class="lang-pt">Preencha para posicionar seu projeto dentro do VUNERA. O resumo à direita atualiza em tempo real e fica salvo no seu navegador. Traga-o para a orientação.</span>
+    <span class="lang-en">Fill this in to position your project within VUNERA. The summary on the right updates live and is saved in your browser. Bring it to supervision meetings.</span>
+  </p>
+  <div class="align-wrap">
+    <div class="form-card">
+      <div class="field"><label class="lang-pt">Nome do orientando</label><label class="lang-en">Student name</label><input id="aName" oninput="syncAlign()"></div>
+      <div class="field"><label class="lang-pt">Título provisório</label><label class="lang-en">Working title</label><input id="aTitle" oninput="syncAlign()"></div>
+      <div class="field">
+        <label class="lang-pt">Objetivo específico que seu projeto atende</label><label class="lang-en">Specific objective addressed</label>
+        <select id="aOE" oninput="syncAlign()">
+          <option value="">—</option>
+          <option class="lang-pt">OE1 · Mecanismos</option><option class="lang-en">SO1 · Mechanisms</option>
+          <option class="lang-pt">OE2 · Manifestações</option><option class="lang-en">SO2 · Manifestations</option>
+          <option class="lang-pt">OE3 · Moderadores</option><option class="lang-en">SO3 · Moderators</option>
+          <option class="lang-pt">OE4 · Intervenções</option><option class="lang-en">SO4 · Interventions</option>
+          <option class="lang-pt">OE5 · Integração</option><option class="lang-en">SO5 · Integration</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="lang-pt">Fase</label><label class="lang-en">Phase</label>
+        <select id="aPhase" oninput="syncAlign()">
+          <option value="">—</option><option class="lang-pt">Fase 1 (2026)</option><option class="lang-en">Phase 1 (2026)</option><option class="lang-pt">Fase 2 (2027)</option><option class="lang-en">Phase 2 (2027)</option><option class="lang-pt">Fase 3 (2028–29)</option><option class="lang-en">Phase 3 (2028–29)</option><option class="lang-pt">Fase 4 (2030)</option><option class="lang-en">Phase 4 (2030)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="lang-pt">Método principal</label><label class="lang-en">Main method</label>
+        <select id="aMethod" oninput="syncAlign()">
+          <option value="">—</option><option class="lang-pt">Entrevistas + análise temática</option><option class="lang-en">Interviews + thematic analysis</option>
+          <option>Survey + PLS-SEM</option><option>fsQCA</option><option class="lang-pt">Experimento controlado</option><option class="lang-en">Controlled experiment</option><option class="lang-pt">Métodos mistos</option><option class="lang-en">Mixed methods</option>
+        </select>
+      </div>
+      <div class="field"><label class="lang-pt">Hipótese / pergunta que testa</label><label class="lang-en">Hypothesis / question tested</label><textarea id="aHyp" oninput="syncAlign()"></textarea></div>
+      <div class="field">
+        <label class="lang-pt">Produto-alvo</label><label class="lang-en">Target output</label>
+        <select id="aProd" oninput="syncAlign()">
+          <option value="">—</option><option class="lang-pt">Artigo Tier 1 (ABS 4, JCR Q1)</option><option class="lang-en">Tier 1 article (ABS 4, JCR Q1)</option><option class="lang-pt">Artigo Tier 2</option><option class="lang-en">Tier 2 article</option><option class="lang-pt">Capítulo de livro</option><option class="lang-en">Book chapter</option><option class="lang-pt">Dissertação</option><option class="lang-en">Master's thesis</option><option class="lang-pt">Tese</option><option class="lang-en">Doctoral thesis</option>
+        </select>
+      </div>
+      <div style="display:flex;gap:8px">
+        <button class="btn on" onclick="saveAlign()"><span class="lang-pt">Salvar</span><span class="lang-en">Save</span></button>
+        <button class="btn" onclick="clearAlign()"><span class="lang-pt">Limpar</span><span class="lang-en">Clear</span></button>
+        <button class="btn" onclick="window.print()"><span class="lang-pt">Imprimir</span><span class="lang-en">Print</span></button>
+      </div>
+    </div>
+    <div class="summary" id="alignSummary">
+      <h4 class="lang-pt">Resumo do alinhamento</h4><h4 class="lang-en">Alignment summary</h4>
+      <div class="line"><b class="lang-pt">Orientando</b><b class="lang-en">Student</b><span id="sName">—</span></div>
+      <div class="line"><b class="lang-pt">Título</b><b class="lang-en">Title</b><span id="sTitle">—</span></div>
+      <div class="line"><b>OE</b><span id="sOE">—</span></div>
+      <div class="line"><b class="lang-pt">Fase</b><b class="lang-en">Phase</b><span id="sPhase">—</span></div>
+      <div class="line"><b class="lang-pt">Método</b><b class="lang-en">Method</b><span id="sMethod">—</span></div>
+      <div class="line"><b class="lang-pt">Hipótese</b><b class="lang-en">Hypothesis</b><span id="sHyp">—</span></div>
+      <div class="line" style="border:none"><b class="lang-pt">Produto</b><b class="lang-en">Output</b><span id="sProd">—</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRODUCTS ============ -->
+<section class="view" id="products">
+  <h2 class="title"><span class="lang-pt">Produtos & Metas</span><span class="lang-en">Products & Targets</span></h2>
+  <p class="lead">
+    <span class="lang-pt">Papers esperados por ano e periódico-alvo. A coluna "responsável" evita sobreposição entre orientandos — se está vago, é uma oportunidade.</span>
+    <span class="lang-en">Expected papers by year and target journal. The "owner" column prevents overlap — if it's open, it's an opportunity.</span>
+  </p>
+  <table>
+    <thead><tr>
+      <th class="lang-pt">Ano</th><th class="lang-en">Year</th>
+      <th class="lang-pt">Tema do paper</th><th class="lang-en">Paper topic</th>
+      <th class="lang-pt">Periódico-alvo</th><th class="lang-en">Target journal</th>
+      <th class="lang-pt">Tier</th><th class="lang-en">Tier</th>
+      <th class="lang-pt">Responsável</th><th class="lang-en">Owner</th>
+    </tr></thead>
+    <tbody id="prodBody"></tbody>
+  </table>
+</section>
+
+<!-- ============ TIMELINE ============ -->
+<section class="view" id="timeline">
+  <h2 class="title"><span class="lang-pt">Cronograma & Marcos</span><span class="lang-en">Timeline & Milestones</span></h2>
+  <p class="lead">
+    <span class="lang-pt">Janelas de submissão e marcos do programa. Use para sincronizar a coleta de dados do seu projeto com as fases.</span>
+    <span class="lang-en">Submission windows and program milestones. Use it to sync your data collection with the phases.</span>
+  </p>
+  <div class="tl" id="tlBody"></div>
+</section>
+
+</main>
+
+<footer>
+  VUNERA · <span class="lang-pt">Vulnerabilidade Algorítmica no Consumo · UNINOVE</span><span class="lang-en">Algorithmic Vulnerability in Consumption · UNINOVE</span> · 2026–2030
+</footer>
+
+<script>
+/* ---------- SEED DATA (editável / substituível por CSV) ---------- */
+/* Para Google Sheets, publique uma aba como CSV com colunas:
+   id,titulo_pt,titulo_en,pergunta_pt,pergunta_en,metodo,fase,status,orientando  */
+const SEED_LINES = [
+  {id:1, titulo_pt:"Mecanismos de redução de autonomia decisória", titulo_en:"Mechanisms of decision-autonomy reduction",
+   pergunta_pt:"Como a arquitetura de escolhas em e-commerce induz decisões previsíveis?", pergunta_en:"How does choice architecture in e-commerce induce predictable decisions?",
+   metodo:"Entrevistas + análise temática", metodo_en:"Interviews + thematic analysis", fase:"F1", status:"open", orientando:""},
+  {id:2, titulo_pt:"Dark patterns e exploração de vieses", titulo_en:"Dark patterns and bias exploitation",
+   pergunta_pt:"Quais dark patterns mais exploram vieses cognitivos em apps de delivery?", pergunta_en:"Which dark patterns most exploit cognitive biases in delivery apps?",
+   metodo:"Métodos mistos", metodo_en:"Mixed methods", fase:"F1", status:"open", orientando:""},
+  {id:3, titulo_pt:"Configurações de vulnerabilidade por contexto", titulo_en:"Vulnerability configurations by context",
+   pergunta_pt:"Que combinações de condições produzem alta vulnerabilidade em redes sociais?", pergunta_en:"Which combinations of conditions produce high vulnerability in social media?",
+   metodo:"fsQCA", metodo_en:"fsQCA", fase:"F2", status:"open", orientando:""},
+  {id:4, titulo_pt:"Literacy digital como moderador", titulo_en:"Digital literacy as moderator",
+   pergunta_pt:"Literacy digital reduz vulnerabilidade a táticas sofisticadas de personalização?", pergunta_en:"Does digital literacy reduce vulnerability to sophisticated personalization tactics?",
+   metodo:"Experimento controlado", metodo_en:"Controlled experiment", fase:"F3", status:"open", orientando:""},
+  {id:5, titulo_pt:"Persuasion Knowledge em ambientes opacos", titulo_en:"Persuasion Knowledge in opaque environments",
+   pergunta_pt:"Como o PKM se ativa (ou falha) quando táticas são invisíveis?", pergunta_en:"How does PKM activate (or fail) when tactics are invisible?",
+   metodo:"Experimento controlado", metodo_en:"Controlled experiment", fase:"F3", status:"open", orientando:""},
+  {id:6, titulo_pt:"Eficácia de nudges protetivos", titulo_en:"Efficacy of protective nudges",
+   pergunta_pt:"Avisos e redesign de interface reduzem decisões subótimas?", pergunta_en:"Do warnings and interface redesign reduce suboptimal decisions?",
+   metodo:"Experimento controlado", metodo_en:"Controlled experiment", fase:"F3", status:"open", orientando:""},
+  {id:7, titulo_pt:"Framework regulatório para vulnerabilidade algorítmica", titulo_en:"Regulatory framework for algorithmic vulnerability",
+   pergunta_pt:"Que princípios de enforcement da LGPD/CDC emergem das evidências?", pergunta_en:"Which LGPD/CDC enforcement principles emerge from the evidence?",
+   metodo:"Métodos mistos", metodo_en:"Mixed methods", fase:"F4", status:"open", orientando:""}
+];
+
+const PRODUCTS = [
+  {yr:"2026", topic_pt:"Mecanismos de vulnerabilidade", topic_en:"Vulnerability mechanisms", journal:"Journal of Consumer Research", tier:"1", owner:""},
+  {yr:"2026", topic_pt:"Dark patterns e vieses", topic_en:"Dark patterns & biases", journal:"Journal of Marketing", tier:"1", owner:""},
+  {yr:"2027", topic_pt:"Vulnerabilidade personalizada", topic_en:"Personalized vulnerability", journal:"Marketing Science", tier:"1", owner:""},
+  {yr:"2027", topic_pt:"Manifestações cross-context", topic_en:"Cross-context manifestations", journal:"J. Acad. Marketing Science", tier:"1", owner:""},
+  {yr:"2028", topic_pt:"Intervenções protetivas", topic_en:"Protective interventions", journal:"Journal of Consumer Psychology", tier:"1", owner:""},
+  {yr:"2028", topic_pt:"Redesign de interfaces", topic_en:"Interface redesign", journal:"Information Systems Research", tier:"1", owner:""},
+  {yr:"2029", topic_pt:"Framework regulatório", topic_en:"Regulatory framework", journal:"J. Public Policy & Marketing", tier:"2", owner:""},
+  {yr:"2029", topic_pt:"Moderadores psicológicos", topic_en:"Psychological moderators", journal:"Psychology & Marketing", tier:"2", owner:""}
+];
+
+const TIMELINE = [
+  {when_pt:"Jan–Mar 2026", when_en:"Jan–Mar 2026", t_pt:"Revisão sistemática + protocolos + CEP", t_en:"Systematic review + protocols + ethics", d_pt:"Submissão JMM Anti-consumption (mar)", d_en:"JMM Anti-consumption submission (Mar)"},
+  {when_pt:"Abr–Jun 2026", when_en:"Apr–Jun 2026", t_pt:"Coleta: 40–60 entrevistas", t_en:"Data collection: 40–60 interviews", d_pt:"Análise temática preliminar · Paper 1 (JCB)", d_en:"Preliminary thematic analysis · Paper 1 (JCB)"},
+  {when_pt:"2027", when_en:"2027", t_pt:"Fase 2 · Surveys + fsQCA", t_en:"Phase 2 · Surveys + fsQCA", d_pt:"4 contextos · Papers 3–4", d_en:"4 contexts · Papers 3–4"},
+  {when_pt:"2028–2029", when_en:"2028–2029", t_pt:"Fase 3 · Experimentos", t_en:"Phase 3 · Experiments", d_pt:"6–8 estudos · teste de intervenções", d_en:"6–8 studies · intervention testing"},
+  {when_pt:"2029", when_en:"2029", t_pt:"Conferência internacional", t_en:"International conference", d_pt:"Organização do evento VUNERA", d_en:"VUNERA event organization"},
+  {when_pt:"2030", when_en:"2030", t_pt:"Fase 4 · Integração", t_en:"Phase 4 · Integration", d_pt:"Livro + recomendações a reguladores", d_en:"Book + regulator recommendations"}
+];
+
+let LINES = [...SEED_LINES];
+let curFilter = "all";
+
+/* ---------- LANG ---------- */
+function setLang(l){
+  document.body.classList.toggle('en', l==='en');
+  document.getElementById('ptBtn').classList.toggle('on', l==='pt');
+  document.getElementById('enBtn').classList.toggle('on', l==='en');
+  renderLines(); renderProducts(); renderTimeline(); syncAlign();
+}
+
+/* ---------- NAV ---------- */
+document.querySelectorAll('nav a').forEach(a=>{
+  a.addEventListener('click',()=>{
+    document.querySelectorAll('nav a').forEach(x=>x.classList.remove('active'));
+    a.classList.add('active');
+    document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+    document.getElementById(a.dataset.v).classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+});
+
+/* ---------- RESEARCH LINES ---------- */
+function statusLabel(s){
+  const en=document.body.classList.contains('en');
+  if(s==='open') return en?'Open':'Vaga aberta';
+  if(s==='wip') return en?'In progress':'Em andamento';
+  return en?'Done':'Concluído';
+}
+function renderLines(){
+  const en=document.body.classList.contains('en');
+  const g=document.getElementById('linesGrid'); g.innerHTML='';
+  LINES.filter(l=>{
+    if(curFilter==='all') return true;
+    if(curFilter==='open') return l.status==='open';
+    if(curFilter==='wip') return l.status==='wip';
+    return l.fase===curFilter;
+  }).forEach(l=>{
+    const title=en?l.titulo_en:l.titulo_pt;
+    const q=en?l.pergunta_en:l.pergunta_pt;
+    const metodoTxt = en ? (l.metodo_en || l.metodo) : l.metodo;
+    const faseNum=l.fase.replace('F','');
+    const ownerTxt = l.orientando
+      ? `<div class="owner">${en?'Assigned to':'Orientando'}: <b>${l.orientando}</b></div>`
+      : `<div class="owner">${en?'Open slot — talk to the advisor':'Vaga aberta — fale com o orientador'}</div>`;
+    g.innerHTML+=`<div class="card">
+      <div class="row"><h4>${title}</h4><span class="badge ${l.status}">${statusLabel(l.status)}</span></div>
+      <div class="q">${q}</div>
+      <div class="meta">
+        <span class="tag phase">${en?'Phase':'Fase'} ${faseNum}</span>
+        <span class="tag method">${metodoTxt}</span>
+      </div>
+      ${ownerTxt}
+    </div>`;
+  });
+}
+document.getElementById('lineFilters').addEventListener('click',e=>{
+  if(!e.target.closest('.chip'))return;
+  document.querySelectorAll('#lineFilters .chip').forEach(c=>c.classList.remove('on'));
+  const chip=e.target.closest('.chip'); chip.classList.add('on');
+  curFilter=chip.dataset.f; renderLines();
+});
+
+/* ---------- CSV LOADER (Google Sheets published as CSV) ---------- */
+function loadCsv(){
+  const url=document.getElementById('csvUrl').value.trim();
+  if(!url){return;}
+  fetch(url).then(r=>r.text()).then(txt=>{
+    const rows=parseCSV(txt);
+    const head=rows[0].map(h=>h.trim());
+    LINES=rows.slice(1).filter(r=>r.length>1).map(r=>{
+      const o={}; head.forEach((h,i)=>o[h]=(r[i]||'').trim()); return o;
+    });
+    document.getElementById('srcStatus').textContent='planilha carregada ✓';
+    document.getElementById('srcStatusEn').textContent='sheet loaded ✓';
+    document.getElementById('srcStatus').classList.add('ok');
+    document.getElementById('srcStatusEn').classList.add('ok');
+    renderLines();
+  }).catch(()=>{
+    document.getElementById('srcStatus').textContent='falha ao carregar — verifique a publicação';
+    document.getElementById('srcStatusEn').textContent='load failed — check publishing';
+  });
+}
+function parseCSV(text){
+  const rows=[];let row=[],cur='',q=false;
+  for(let i=0;i<text.length;i++){const c=text[i];
+    if(q){ if(c==='"'){ if(text[i+1]==='"'){cur+='"';i++;}else q=false; } else cur+=c; }
+    else { if(c==='"')q=true; else if(c===','){row.push(cur);cur='';}
+      else if(c==='\n'){row.push(cur);rows.push(row);row=[];cur='';}
+      else if(c==='\r'){} else cur+=c; }
+  }
+  if(cur!==''||row.length){row.push(cur);rows.push(row);}
+  return rows;
+}
+
+/* ---------- PRODUCTS ---------- */
+function renderProducts(){
+  const en=document.body.classList.contains('en');
+  const b=document.getElementById('prodBody'); b.innerHTML='';
+  PRODUCTS.forEach(p=>{
+    const owner=p.owner||`<span style="color:var(--open)">${en?'open':'vaga'}</span>`;
+    b.innerHTML+=`<tr><td>${p.yr}</td><td>${en?p.topic_en:p.topic_pt}</td><td><em>${p.journal}</em></td><td>${p.tier}</td><td>${owner}</td></tr>`;
+  });
+}
+
+/* ---------- TIMELINE ---------- */
+function renderTimeline(){
+  const en=document.body.classList.contains('en');
+  const b=document.getElementById('tlBody'); b.innerHTML='';
+  TIMELINE.forEach(m=>{
+    b.innerHTML+=`<div class="tl-item"><div class="when">${en?m.when_en:m.when_pt}</div><h4>${en?m.t_en:m.t_pt}</h4><p>${en?m.d_en:m.d_pt}</p></div>`;
+  });
+}
+
+/* ---------- ALIGNMENT ---------- */
+function syncAlign(){
+  const g=id=>document.getElementById(id).value||'—';
+  document.getElementById('sName').textContent=g('aName');
+  document.getElementById('sTitle').textContent=g('aTitle');
+  document.getElementById('sOE').textContent=g('aOE');
+  document.getElementById('sPhase').textContent=g('aPhase');
+  document.getElementById('sMethod').textContent=g('aMethod');
+  document.getElementById('sHyp').textContent=g('aHyp');
+  document.getElementById('sProd').textContent=g('aProd');
+}
+function saveAlign(){
+  const ids=['aName','aTitle','aOE','aPhase','aMethod','aHyp','aProd'];
+  const data={}; ids.forEach(i=>data[i]=document.getElementById(i).value);
+  localStorage.setItem('vunera_align',JSON.stringify(data));
+  alert(document.body.classList.contains('en')?'Saved in this browser.':'Salvo neste navegador.');
+}
+function clearAlign(){
+  ['aName','aTitle','aOE','aPhase','aMethod','aHyp','aProd'].forEach(i=>document.getElementById(i).value='');
+  localStorage.removeItem('vunera_align'); syncAlign();
+}
+function restoreAlign(){
+  const d=localStorage.getItem('vunera_align'); if(!d)return;
+  const data=JSON.parse(d);
+  Object.keys(data).forEach(k=>{const el=document.getElementById(k); if(el)el.value=data[k];});
+  syncAlign();
+}
+
+/* ---------- INIT ---------- */
+renderLines(); renderProducts(); renderTimeline(); restoreAlign(); syncAlign();
+</script>
+</body>
+</html>

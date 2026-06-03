@@ -1,0 +1,117 @@
+---
+name: vunera
+description: Orquestrador do programa de pesquisa VUNERA (Vulnerabilidade Algorítmica no Consumo, 2026-2030) do Prof. Leonardo Vils. Dá o contexto do programa, posiciona projetos de mestrandos e doutorandos nas quatro fases e cinco objetivos específicos, verifica fronteiras teóricas (o que é e o que não é VUNERA), e roteia para as skills técnicas certas do ecossistema (survey, new-statistics, mcdm-expert, tri-expert, monte-carlo, article-reviewer e outras). Use SEMPRE que mencionar VUNERA, vulnerabilidade algorítmica, vulnerabilidade arquitetural, projeto guarda-chuva, alinhar projeto de orientando, posicionar dissertação ou tese no programa, persuasão algorítmica, dark patterns, Persuasion Knowledge Model em IA, proteção do consumidor na era da IA, ou quando um aluno do programa pede ajuda para enquadrar ou avançar a pesquisa dele. Também acione para escolher fase, método ou produto-alvo de um subprojeto, checar se um tema cabe no VUNERA, ou orquestrar qual skill técnica usar dentro do programa.
+---
+
+# VUNERA — Orquestrador do Programa de Pesquisa
+
+Esta skill **não** contém os protocolos metodológicos detalhados. Ela dá o **contexto estável do programa**, ajuda a **posicionar** o projeto de um orientando e **delega** o trabalho técnico às skills especializadas. Pense nela como o mapa do programa, não o manual de cada método.
+
+Quando usar conteúdo desta skill versus delegar:
+- **Aqui**: enquadrar o projeto no programa, checar fronteiras teóricas, escolher fase/objetivo/produto, decidir qual skill técnica chamar.
+- **Delegar**: assim que o aluno precisar executar um método (desenhar survey, rodar fsQCA, calcular effect size, revisar artigo), aponte para a skill correspondente na tabela de roteamento.
+
+---
+
+## 1. O que é o VUNERA (contexto estável)
+
+**Título.** VUNERA — Vulnerabilidade Algorítmica no Consumo: Mecanismos, Manifestações e Mitigação na Era da IA.
+
+**Pergunta central.** Como sistemas de inteligência artificial em plataformas digitais criam, amplificam e potencialmente mitigam a vulnerabilidade do consumidor?
+
+**Programa.** Pós-graduação (mestrado e doutorado) em administração, UNINOVE. Duração 48 meses (2026-2030). Métodos mistos sequenciais.
+
+### Os três pilares teóricos
+1. **Teorias de vulnerabilidade do consumidor** (Baker et al., 2005) — o programa estende para o conceito de *vulnerabilidade arquitetural*: estado de defenselessness criado pelo design dos sistemas algorítmicos, independente de características demográficas ou situacionais do consumidor.
+2. **Persuasion Knowledge Model / PKM** (Friestad & Wright, 1994) — estendido para contextos algorítmicos opacos, onde opacidade, velocidade/escala e personalização extrema desafiam a ativação do conhecimento de persuasão.
+3. **Critical Algorithm Studies** — algoritmos não são neutros; dark patterns, vieses e choice architectures moldam comportamento.
+
+### Modelo multinível (a "lente" do programa)
+Individual → Interacional → Sistêmico → Regulatório. Todo subprojeto deve dizer em que nível(is) opera.
+
+### As quatro fases
+| Fase | Ano | Foco | Método dominante | OE |
+|------|-----|------|------------------|-----|
+| 1 | 2026 | Descoberta de mecanismos | Entrevistas + análise temática reflexiva | OE1 |
+| 2 | 2027 | Manifestações por contexto | Surveys + fsQCA | OE2 |
+| 3 | 2028-29 | Moderadores e intervenções | Experimentos controlados | OE3, OE4 |
+| 4 | 2030 | Integração e políticas | Meta-síntese + workshops | OE5 |
+
+### Os cinco objetivos específicos
+- **OE1 — Mecanismos**: identificar/teorizar como algoritmos constroem vulnerabilidade arquitetural.
+- **OE2 — Manifestações**: mapear a vulnerabilidade em diferentes contextos (e-commerce, redes sociais, streaming, delivery) e populações.
+- **OE3 — Moderadores**: fatores que amplificam/mitigam (literacy digital, PKM, contexto situacional, design de interface).
+- **OE4 — Intervenções**: testar proteção em três níveis (individual/educação, interface/redesign, sistêmico/regulação).
+- **OE5 — Integração**: consolidar em framework e recomendações para stakeholders.
+
+---
+
+## 2. Fronteiras teóricas — o que é e o que não é VUNERA
+
+Antes de aceitar um tema, cheque. Um projeto **pertence** ao VUNERA se:
+- Trata de vulnerabilidade **criada ou mediada por sistemas algorítmicos** (não vulnerabilidade genérica de consumo).
+- Conecta-se a pelo menos um dos três pilares e a pelo menos um OE.
+- Opera em algum nível do modelo multinível e diz qual.
+
+Sinais de que o tema **não cabe** (ou precisa ser reenquadrado):
+- Estuda comportamento do consumidor sem o componente algorítmico/plataforma.
+- Foca em vulnerabilidade puramente demográfica/situacional clássica sem a camada arquitetural (isso é o *contraponto* teórico do programa, não seu objeto).
+- É um estudo de tecnologia/IA sem ligação com vulnerabilidade ou proteção do consumidor.
+
+Quando um tema estiver na fronteira, não force o encaixe: explicite a tensão ao aluno e proponha o reenquadramento mínimo que o traria para dentro do programa — ou registre honestamente que é um projeto adjacente, não VUNERA.
+
+---
+
+## 3. Roteiro de alinhamento de um subprojeto
+
+Use esta sequência quando um orientando trouxer (ou precisar formular) um projeto. Faça as perguntas que ainda não estiverem respondidas; não repita o que o aluno já deu.
+
+1. **Pergunta de pesquisa** — uma frase. Se não couber em uma frase, ainda não está madura.
+2. **Pilar(es) teórico(s)** — qual dos três sustenta o argumento.
+3. **Nível do modelo multinível** — individual / interacional / sistêmico / regulatório.
+4. **Objetivo específico** — OE1 a OE5 (pode tocar mais de um, mas há um principal).
+5. **Fase** — decorre quase sempre do método (ver tabela da seção 1).
+6. **Método principal** — e aqui você **delega** para a skill técnica (seção 4).
+7. **Hipótese ou proposição** — o que exatamente se testa/explora.
+8. **Produto-alvo** — Tier 1 (JCR, JM, MISQ, JAMS, JCP), Tier 2 (JCB, P&M, JPP&M, JBE, JIM), capítulo, dissertação ou tese.
+9. **Dependências** — este projeto precisa de algo de outra fase? (Ex.: experimentos da Fase 3 dependem da tipologia da Fase 1.) Isso define prioridade.
+
+Saída esperada: um parágrafo de enquadramento que o aluno leve para a orientação, ligando pergunta → pilar → nível → OE → fase → método → produto. O hub HTML do programa tem um formulário que produz exatamente esse resumo; se o aluno usa o hub, alinhe os campos a este roteiro.
+
+---
+
+## 4. Tabela de roteamento — delegação às skills técnicas
+
+Esta é a função mais importante da skill: **não reimplemente método; aponte para a skill certa.** Quando o aluno chega ao passo metodológico, consulte:
+
+| Necessidade do aluno | Skill a acionar |
+|----------------------|-----------------|
+| Desenhar/avaliar/corrigir questionário; buscar escalas validadas; item wording | `survey` |
+| Effect size, CIs, meta-análise, power/precision, reforma estatística (estimação vs NHST) | `new-statistics` |
+| TOPSIS, AHP, DEMATEL, fsQCA, BWM, PLS-SEM, conjoint, análise multicritério/configuracional | `mcdm-expert` |
+| TRI/IRT, validação de escala via TRI, qualidade de item, DIF, CAT | `tri-expert` |
+| Simulação de Monte Carlo, incerteza, distribuições, análise de risco/sensibilidade | `monte-carlo` |
+| Avaliar/revisar artigo, parecer, peer review, pré-submissão | `article-reviewer` |
+| Respondentes/personas sintéticas via LLM, validação sintético vs real | `synthetic-respondents` |
+| DEA, eficiência relativa, fronteira, benchmarking de DMUs | `dea-expert` |
+| Estilometria, atribuição autoral, detecção de texto gerado por IA | `stylometry-expert` |
+| Submissão/parecer ético, TCLE, Plataforma Brasil, CEP/CONEP | `skill-cep` |
+| Material didático MTPQI, prova, estudo dirigido, slides Grimório | `mtpqi` |
+| Desk review / triagem editorial (ReMark) | `desk-review` |
+| Auditoria adversarial, advogado do diabo, stress test do argumento | `thevils` |
+
+Regra: se a tarefa cruza skills (ex.: survey + new-statistics para validar e dimensionar amostra), acione as duas em sequência e diga ao aluno por que cada uma entra.
+
+Para detalhes de execução do programa que não cabem aqui (cronograma trimestral, periódicos-alvo por ano, orçamento, riscos), veja `references/programa.md`.
+
+---
+
+## 5. Como esta skill evolui (manutenção)
+
+Mantida esporadicamente pelo Prof. Vils. Para não degradar, siga duas regras:
+
+**O que ENTRA:** padrões já consolidados do programa — uma fronteira teórica que se provou útil, um critério de aceitação de tema que você passou a aplicar sempre, uma nova skill técnica no ecossistema.
+
+**O que NÃO entra:** preferência de um aluno específico, decisão ainda em teste, conteúdo metodológico que pertence a uma skill técnica (esse vai para a skill dela, não para cá).
+
+Toda mudança relevante vira uma linha no `references/CHANGELOG.md` com data. Antes de adicionar algo, leia o changelog para não criar contradição com decisão anterior.
